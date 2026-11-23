@@ -1,10 +1,18 @@
 export const BAUD_RATE = 115200;
 
-export const SENSORS = [
-  { channel: 0, name: "C0", x: 0.19, y: 0.5 },
-  { channel: 1, name: "C1", x: 0.5, y: 0.5 },
-  { channel: 2, name: "C2", x: 0.81, y: 0.5 },
-];
+// Aantal sensoren. Ze worden automatisch gelijk verdeeld over de breedte.
+const NUM_SENSORS = 16;
+
+// Maakt automatisch 16 sensoren: C0 t/m C15.
+// x: elke sensor krijgt een eigen, even breed vak; de sensor zit in het midden daarvan.
+//    Bij 16 sensoren: 0.03125, 0.09375, 0.15625, ... 0.96875
+// y: 0.5 = midden van de hoogte
+export const SENSORS = Array.from({ length: NUM_SENSORS }, (_, i) => ({
+  channel: i,
+  name: `C${i}`,
+  x: (i + 0.5) / NUM_SENSORS,
+  y: 0.5,
+}));
 
 export const LEVELS = [
   { max: 20, color: "#3B82F6", label: "Geen druk" }, // blauw
@@ -15,7 +23,7 @@ export const LEVELS = [
 
 // Instellingen voor de heatmap.
 export const HEATMAP = {
-  width: 800, // breedte in pixels
+  width: 1600, // breedte in pixels
   height: 320, // hoogte in pixels
   cellSize: 4, // grootte van één tegeltje (kleiner = gladder)
   power: 2, // hoe sterk een dichtbije sensor meetelt
@@ -103,7 +111,7 @@ export const TREND = {
 //  GRAFIEK (uiterlijk)
 // =====================================================================
 export const GRAPH = {
-  width: 800, // breedte in pixels (zelfde als de heatmap)
+  width: 1600, // breedte in pixels (zelfde als de heatmap)
   height: 120, // hoogte van het lijngebied in pixels
   lineColor: "#222222", // kleur van de lijn
   lineWidth: 2, // dikte van de lijn
