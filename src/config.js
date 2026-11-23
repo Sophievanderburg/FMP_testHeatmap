@@ -41,7 +41,7 @@ export const INTENSITY = {
   // Veranderingen kleiner dan dit (per sensor, per meting) tellen niet mee.
   // Dit filtert de ruis van de ADC weg, zodat stilzitten ook echt ~0 geeft.
   // Ziet de grafiek bij stilzitten nog "kriebelig" uit? Verhoog dit getal.
-  noiseThreshold: 30,
+  noiseThreshold: 50,
 };
 
 // =====================================================================
@@ -111,4 +111,10 @@ export const GRAPH = {
   // De y-as schaalt automatisch mee met de hoogste waarde in beeld.
   // Maar nooit lager dan dit, zodat ruis bij stilzitten niet groot oogt.
   minYMax: 1000,
+
+  // --- Rustiger lijn (alleen het uiterlijk, het trendlabel verandert niet) ---
+  // Elk punt in de grafiek = gemiddelde van de laatste X seconden. 1 = geen afvlakking, 10 = heel glad (maar reageert trager).
+  smoothSeconds: 5,
+  // Hoe rond de bochten tussen punten zijn: 0 = scherpe hoeken, 1 = heel rond.
+  curveTension: 0.8,
 };

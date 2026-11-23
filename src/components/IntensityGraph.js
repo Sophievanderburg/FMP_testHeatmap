@@ -9,6 +9,7 @@
 //   stats   -> { slope, diff, last } voor de debug-weergave
 // =====================================================================
 import { INTENSITY, TREND, GRAPH } from "../config.js";
+import { movingAverage, smoothPath } from "../utils/smooth.js";
 
 export default function IntensityGraph({ history, trend, stats }) {
   const { width, height } = GRAPH;
@@ -17,8 +18,16 @@ export default function IntensityGraph({ history, trend, stats }) {
   const windowSeconds = INTENSITY.windowSeconds;
   const now = Date.now();
 
+  // --- Afvlakken: gemiddelde over de laatste GRAPH.smoothSeconds ---
+  // Alleen voor de lijn; het trendlabel rekent nog met de ruwe waarden.
+  const smoothN = Math.max(
+    1,
+    Math.round(GRAPH.smoothSeconds / INTENSITY.bucketSeconds),
+  );
+  const shown = movingAverage(history, smoothN);
+
   // --- Y-as schaal: hoogste waarde in beeld, maar minstens GRAPH.minYMax ---
-  const maxValue = Math.max(GRAPH.minYMax, ...history.map((p) => p.value));
+  const maxValue = Math.max(GRAPH.minYMax, ...shown.map((p) => p.value));
 
   // Zet "seconden geleden" om naar een x-positie (rechts = nu).
   const xFor = (secondsAgo) => width - (secondsAgo / windowSeconds) * width;
@@ -26,13 +35,9 @@ export default function IntensityGraph({ history, trend, stats }) {
   // Kleine marge boven (4 px) zodat de lijn niet tegen de rand plakt.
   const yFor = (value) => height - (value / maxValue) * (height - 4);
 
-  // --- De lijn: alle punten als "x,y x,y x,y ..." ---
-  const points = history
-    .map((p) => {
-      const secondsAgo = (now - p.time) / 1000;
-      return `${xFor(secondsAgo).toFixed(1)},${yFor(p.value).toFixed(1)}`;
-    })
-    .join(" ");
+  // --- De lijn: punten omzetten naar [x, y] en er een vloeiende bocht van maken ---
+  const xy = shown.map((p) => [xFor((now - p.time) / 1000), yFor(p.value)]);
+  const path = smoothPath(xy, GRAPH.curveTension, height);
 
   const label = TREND.labels[trend];
 
@@ -67,8 +72,8 @@ export default function IntensityGraph({ history, trend, stats }) {
 
         {/* De lijn van de intensiteit */}
         {history.length > 1 && (
-          <polyline
-            points={points}
+          <path
+            d={path}
             fill="none"
             stroke={GRAPH.lineColor}
             strokeWidth={GRAPH.lineWidth}
