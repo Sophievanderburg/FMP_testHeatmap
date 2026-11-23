@@ -25,6 +25,14 @@ export const HEATMAP = {
 };
 
 // =====================================================================
+//  VERBINDING MET DE ESP32
+// =====================================================================
+export const CONNECTION = {
+  // Om de hoeveel milliseconden de app "PING" stuurt naar de ESP32.
+  heartbeatMs: 1000,
+};
+
+// =====================================================================
 //  BEWEGINGSINTENSITEIT
 // =====================================================================
 //  Hoe het werkt: bij elke meting kijken we hoeveel ELKE sensor veranderd
