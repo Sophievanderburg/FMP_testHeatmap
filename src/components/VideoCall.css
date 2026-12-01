@@ -31,3 +31,15 @@
   bottom: 0;
   left: 0;
 }
+
+/* --- Sensordata linksonder in de schaduw --- */
+/* .data is al gepositioneerd (position: absolute), dus de inhoud kan
+   daarbinnen tegen de onderkant worden gezet. */
+.data-content {
+  position: absolute;
+  left: 1.5em;
+  bottom: 1.5em;
+  display: flex;
+  align-items: flex-end; /* mat en grafiek staan op dezelfde onderlijn */
+  gap: 1.5em;
+}

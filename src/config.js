@@ -127,7 +127,7 @@ export const TREND = {
   // --- Toenemend / Afnemend / Stabiel ---
   // We trekken een rechte lijn door de laatste X seconden en kijken naar
   // de helling (hoeveel de intensiteit per seconde stijgt of daalt).
-  trendWindowSeconds: 60,
+  trendWindowSeconds: 10,
   // Helling groter dan dit -> "Toenemend"; kleiner dan min dit -> "Afnemend";
   // daartussen -> "Stabiel".
   slopeThreshold: 5,
@@ -188,4 +188,21 @@ export const GRAPH = {
   smoothSeconds: 5,
   // Hoe rond de bochten tussen punten zijn: 0 = scherpe hoeken, 1 = heel rond.
   curveTension: 0.8,
+
+  // true  = zoals de Arduino Serial Plotter: van laagste tot hoogste waarde in beeld
+  // false = altijd vanaf 0
+  autoScale: true,
+  // Het verschil tussen onder- en bovenkant is minstens zoveel.
+  // 0 = precies zoals Arduino (altijd helemaal ingezoomd).
+  minRange: 200,
+  // Over hoeveel seconden (vanaf nu terug) de schaal bepaald wordt.
+  autoScaleSeconds: 20,
+};
+
+// =====================================================================
+//  OVERLAY OP HET THERAPEUTSCHERM (klein grafiekje over het videobeeld)
+// =====================================================================
+export const OVERLAY = {
+  graphWidth: 200, // breedte van de tekening (tekenruimte, niet schermpixels)
+  graphHeight: 70, // hoogte van het lijngebied
 };

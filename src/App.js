@@ -47,7 +47,9 @@ export default function App() {
       </header>
 
       {/* Het gekozen scherm */}
-      {screen === "therapist" && <TherapistScreen />}
+      {screen === "therapist" && (
+        <TherapistScreen serial={serial} intensity={intensity} />
+      )}
       {screen === "client" && (
         <ClientScreen serial={serial} intensity={intensity} />
       )}

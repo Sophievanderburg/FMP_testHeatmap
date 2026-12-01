@@ -11,6 +11,8 @@
 //  Props:
 //   values     -> meetwaarden per kanaal, bijv. { 0: 123, 1: 456, ... }
 //   showLayout -> true = stroken en sensoren tonen, false = alleen heatmap
+//   className  -> extra CSS-klasse, bijv. "heatmap--overlay" voor het
+//                 kleine formaat op het therapeutscherm (optioneel)
 // =====================================================================
 import "./Heatmap.css";
 import { useEffect, useRef } from "react";
@@ -59,7 +61,11 @@ function traceMatShape(ctx) {
   }
 }
 
-export default function Heatmap({ values, showLayout }) {
+export default function Heatmap({
+  values,
+  showLayout = false,
+  className = "",
+}) {
   const canvasRef = useRef(null);
 
   // Opnieuw tekenen als de waarden veranderen OF als de schakelaar omgaat.
@@ -149,7 +155,7 @@ export default function Heatmap({ values, showLayout }) {
   return (
     <canvas
       ref={canvasRef}
-      className="heatmap"
+      className={`heatmap ${className}`}
       width={LAYOUT.width}
       height={LAYOUT.height}
     />

@@ -6,3 +6,8 @@
   width: auto;
   max-width: 100%;
 }
+
+/* Klein formaat: over het videobeeld op het therapeutscherm */
+.heatmap.heatmap--overlay {
+  height: 30vh;
+}

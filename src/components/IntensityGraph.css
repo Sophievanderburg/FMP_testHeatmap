@@ -28,3 +28,28 @@
   color: #999;
   font-variant-numeric: tabular-nums;
 }
+
+/* =====================================================================
+   OVERLAY-VARIANT — klein en wit, over het videobeeld
+   ===================================================================== */
+.intensity.intensity--overlay {
+  margin-top: 0;
+  width: 11em; /* breedte van het grafiekje */
+  color: #ffffff; /* alle tekst wit */
+}
+.intensity--overlay .intensity-title {
+  font-size: 13px;
+  color: #ffffff;
+}
+.intensity--overlay .intensity-trend {
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+.intensity--overlay .intensity-tick {
+  fill: #ffffff;
+}
+/* Lijn en assen wit (overschrijft de kleuren uit config.js) */
+.intensity--overlay .intensity-line,
+.intensity--overlay .intensity-axis {
+  stroke: #ffffff;
+}
