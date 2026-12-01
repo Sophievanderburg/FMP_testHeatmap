@@ -1,35 +1,90 @@
 export const BAUD_RATE = 115200;
 
-// Aantal sensoren. Ze worden automatisch gelijk verdeeld over de breedte.
-const NUM_SENSORS = 16;
+// =====================================================================
+//  DE MAT — vorm en maten (alles in centimeters)
+// =====================================================================
+//  De mat bestaat uit panelen (van boven naar beneden). In elk paneel
+//  zitten horizontale stroken van 32 x 4 cm. De ruimte tussen de stroken
+//  wordt automatisch gelijk verdeeld over de hoogte van de mat.
+export const MAT = {
+  widthCm: 40, // totale breedte van de mat
+  heightCm: 93, // totale hoogte van de mat
+  stripWidthCm: 32, // breedte van één strook
+  stripHeightCm: 4, // hoogte van één strook
+  cornerRadiusCm: 4, // hoe rond de hoeken van de panelen zijn
+  panelGapCm: 0.3, // naad tussen rug en zitting
 
-// Maakt automatisch 16 sensoren: C0 t/m C15.
-// x: elke sensor krijgt een eigen, even breed vak; de sensor zit in het midden daarvan.
-//    Bij 16 sensoren: 0.03125, 0.09375, 0.15625, ... 0.96875
-// y: 0.5 = midden van de hoogte
-export const SENSORS = Array.from({ length: NUM_SENSORS }, (_, i) => ({
-  channel: i,
-  name: `C${i}`,
-  x: (i + 0.5) / NUM_SENSORS,
-  y: 0.5,
-}));
+  // Panelen van BOVEN naar BENEDEN, met het aantal stroken erin.
+  panels: [
+    { name: "Rug", strips: 10 },
+    { name: "Zitting", strips: 7 },
+  ],
+};
+
+// =====================================================================
+//  SENSOREN — waar ligt elke sensor op de mat?
+// =====================================================================
+//  channel -> kanaal op de multiplexer (C0 = 0, C1 = 1, ...)
+//  panel   -> in welk paneel ("Rug" of "Zitting", zie MAT.panels)
+//  strip   -> welke strook in dat paneel, geteld van BOVEN (1 = bovenste)
+//  xCm     -> afstand vanaf de LINKERKANT van de strook, in cm (0 t/m 32)
+//
+//  Deze posities zijn geschat uit je schets. Meet ze na op je echte
+//  stroken en vul de juiste waarden in.
+export const SENSORS = [
+  // --- Zitting ---
+  { channel: 0, panel: "Zitting", strip: 6, xCm: 7.5 },
+  { channel: 1, panel: "Zitting", strip: 6, xCm: 24.5 },
+  { channel: 2, panel: "Zitting", strip: 4, xCm: 4.8 },
+  { channel: 3, panel: "Zitting", strip: 4, xCm: 11.1 },
+  { channel: 4, panel: "Zitting", strip: 4, xCm: 20.9 },
+  { channel: 5, panel: "Zitting", strip: 4, xCm: 27.2 },
+  { channel: 6, panel: "Zitting", strip: 2, xCm: 8.6 },
+  { channel: 7, panel: "Zitting", strip: 2, xCm: 13.5 },
+  { channel: 8, panel: "Zitting", strip: 2, xCm: 18.5 },
+  { channel: 9, panel: "Zitting", strip: 2, xCm: 23.4 },
+  // --- Rug ---
+  { channel: 10, panel: "Rug", strip: 9, xCm: 11.8 },
+  { channel: 11, panel: "Rug", strip: 9, xCm: 20.2 },
+  { channel: 12, panel: "Rug", strip: 7, xCm: 11.8 },
+  { channel: 13, panel: "Rug", strip: 7, xCm: 20.2 },
+  { channel: 14, panel: "Rug", strip: 4, xCm: 9.4 },
+  { channel: 15, panel: "Rug", strip: 4, xCm: 22.6 },
+];
 
 export const LEVELS = [
-  { max: 20, color: "#3B82F6", label: "Geen druk" }, // blauw
-  { max: 200, color: "#22C55E", label: "Weinig druk" }, // groen
+  { max: 30, color: "#3B82F6", label: "Geen druk" }, // blauw
+  { max: 150, color: "#22C55E", label: "Weinig druk" }, // groen
   { max: 300, color: "#EAB308", label: "Meer druk" }, // geel
   { max: Infinity, color: "#EF4444", label: "Veel druk" }, // rood
 ];
 
 // Instellingen voor de heatmap.
 export const HEATMAP = {
-  width: 1600, // breedte in pixels
-  height: 320, // hoogte in pixels
-  cellSize: 4, // grootte van één tegeltje (kleiner = gladder)
+  pxPerCm: 20, // tekenresolutie: hoeveel pixels per cm (scherpte)
+  cellSize: 8, // grootte van één tegeltje in pixels (kleiner = gladder, maar trager)
   power: 2, // hoe sterk een dichtbije sensor meetelt
+
+  // Hoe de druk tussen de sensoren geschat wordt:
+  //  "falloff" -> druk zakt naar 0 als je verder van een sensor af komt (realistisch)
+  //  "idw"     -> gemiddelde van alle sensoren, ook ver weg (oude manier)
+  interpolation: "falloff",
+  // Alleen voor "falloff": op hoeveel cm van een sensor is de druk gehalveerd?
+  // Groter = vlekken lopen verder uit. Kleiner = kleinere, scherpere vlekken.
+  halfDistanceCm: 5,
+  // Rug en zitting apart berekenen? (true = een sensor in de zitting
+  // beïnvloedt de rug niet, en andersom)
+  separatePanels: true,
   colorMode: "levels", // "levels" (4 kleuren) of "smooth" (vloeiend)
   maxValue: 4095, // hoogste ADC-waarde (alleen voor "smooth")
-  showSensors: true, // sensorposities tonen
+  emptyColor: "#dddddd", // kleur van de mat zolang er nog geen data is
+
+  // Stroken en sensoren tonen?
+  showLayoutByDefault: false, // stand van de schakelaar bij het openen
+  stripColor: "rgba(255, 255, 255, 0.35)", // vulling van de stroken
+  stripBorder: "rgba(255, 255, 255, 0.8)", // rand van de stroken
+  sensorColor: "rgba(0, 0, 0, 0.55)", // rondje van een sensor
+  sensorRadiusCm: 1.1, // grootte van het rondje
 };
 
 // =====================================================================

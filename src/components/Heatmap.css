@@ -1,7 +1,8 @@
 .heatmap {
   display: block;
-  width: 100%;
-  height: auto;
-  border: 4px solid #777;
-  border-radius: 12px;
+  /* De mat is hoog en smal. We bepalen de grootte via de HOOGTE,
+     zodat hij altijd op het scherm past. De breedte volgt vanzelf. */
+  height: 70vh; /* 70% van de schermhoogte */
+  width: auto;
+  max-width: 100%;
 }

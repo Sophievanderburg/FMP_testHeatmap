@@ -1,20 +1,46 @@
 // =====================================================================
-//  Heatmap.js — DE RECHTHOEK MET KLEUREN
+//  Heatmap.js — DE MAT ALS HEATMAP
 //
 //  Tekent op een <canvas> (een tekenvlak in de browser):
-//   1. Verdeelt de rechthoek in kleine tegeltjes (HEATMAP.cellSize).
-//   2. Schat voor elk tegeltje de druk uit de sensoren (interpolatie).
-//   3. Kleurt het tegeltje met de kleur die bij die druk hoort.
-//   4. Tekent (optioneel) de sensorposities erbovenop.
+//   1. De vorm van de mat (rug + zitting, met ronde hoeken).
+//   2. Binnen die vorm: elk tegeltje een kleur, op basis van de geschatte
+//      druk op die plek. Rug en zitting worden apart berekend, en de druk
+//      zakt naar 0 waar geen sensor in de buurt is (zie interpolate.js).
+//   3. Optioneel: de stroken en de sensoren met hun nummer erbovenop.
 //
 //  Props:
-//   values -> meetwaarden per kanaal, bijv. { 0: 123, 1: 456, 2: 789 }
+//   values     -> meetwaarden per kanaal, bijv. { 0: 123, 1: 456, ... }
+//   showLayout -> true = stroken en sensoren tonen, false = alleen heatmap
 // =====================================================================
 import "./Heatmap.css";
 import { useEffect, useRef } from "react";
-import { SENSORS, HEATMAP } from "../config.js";
-import { idwValue } from "../utils/interpolate.js";
+import { SENSORS, HEATMAP, MAT } from "../config.js";
+import { idwValue, falloffValue } from "../utils/interpolate.js";
 import { levelFor, smoothColor } from "../utils/levels.js";
+import { buildMatLayout, sensorPosition } from "../utils/matLayout.js";
+
+// --- Eenmalig uitrekenen (verandert niet tijdens het gebruik) ---
+const SCALE = HEATMAP.pxPerCm;
+const LAYOUT = buildMatLayout(MAT, SCALE);
+// Elke sensor met zijn pixelpositie erbij.
+const SENSOR_POSITIONS = SENSORS.map((s) => ({
+  ...s,
+  ...sensorPosition(s, LAYOUT, SCALE),
+}));
+
+// Geschatte druk op één punt, volgens de gekozen methode in config.js.
+function estimate(x, y, points) {
+  if (HEATMAP.interpolation === "falloff") {
+    return falloffValue(
+      x,
+      y,
+      points,
+      HEATMAP.power,
+      HEATMAP.halfDistanceCm * SCALE,
+    );
+  }
+  return idwValue(x, y, points, HEATMAP.power);
+}
 
 // Kleur bepalen volgens de gekozen modus in config.js.
 function colorFor(value) {
@@ -24,72 +50,108 @@ function colorFor(value) {
   return levelFor(value).color;
 }
 
-export default function Heatmap({ values }) {
-  // useRef geeft ons toegang tot het echte <canvas>-element om op te tekenen.
+// Tekent de omtrek van alle panelen als één "pad" (vorm).
+// Die vorm gebruiken we om de heatmap in te knippen (clip).
+function traceMatShape(ctx) {
+  ctx.beginPath();
+  for (const p of LAYOUT.panels) {
+    ctx.roundRect(p.x, p.y, p.w, p.h, LAYOUT.radius);
+  }
+}
+
+export default function Heatmap({ values, showLayout }) {
   const canvasRef = useRef(null);
 
-  // useEffect draait na elke keer dat 'values' verandert: dan tekenen we opnieuw.
+  // Opnieuw tekenen als de waarden veranderen OF als de schakelaar omgaat.
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d"); // Het "penseel" waarmee we tekenen
-    const { width, height, cellSize, power } = HEATMAP;
+    const ctx = canvasRef.current.getContext("2d");
+    const { width, height } = LAYOUT;
+    const { cellSize } = HEATMAP;
 
-    // 1. Zet de sensoren om naar pixelposities, en neem alleen sensoren mee
-    //    waarvan we al een meetwaarde hebben.
-    const points = SENSORS.filter((s) => values[s.channel] !== undefined).map(
-      (s) => ({
-        x: s.x * width,
-        y: s.y * height,
-        value: values[s.channel],
-      }),
-    );
+    // Alles leegmaken (doorzichtig), zodat de hoeken buiten de mat leeg blijven.
+    ctx.clearRect(0, 0, width, height);
 
-    // Nog geen data? Maak de rechthoek grijs en stop.
+    // Sensoren waarvan we al een meetwaarde hebben (met hun paneel erbij).
+    const points = SENSOR_POSITIONS.filter(
+      (s) => values[s.channel] !== undefined,
+    ).map((s) => ({
+      x: s.x,
+      y: s.y,
+      panel: s.panel,
+      value: values[s.channel],
+    }));
+
+    // --- 1 + 2. Heatmap, geknipt in de vorm van de mat ---
+    ctx.save(); // huidige instellingen onthouden
+    traceMatShape(ctx);
+    ctx.clip(); // vanaf nu alleen tekenen BINNEN de mat
+
     if (points.length === 0) {
-      ctx.fillStyle = "#dddddd";
+      // Nog geen data: mat egaal grijs.
+      ctx.fillStyle = HEATMAP.emptyColor;
       ctx.fillRect(0, 0, width, height);
     } else {
-      // 2 + 3. Loop over alle tegeltjes: van links naar rechts, van boven naar beneden.
-      for (let y = 0; y < height; y += cellSize) {
-        for (let x = 0; x < width; x += cellSize) {
-          // We rekenen met het midden van het tegeltje.
-          const value = idwValue(
-            x + cellSize / 2,
-            y + cellSize / 2,
-            points,
-            power,
-          );
-          ctx.fillStyle = colorFor(value);
-          ctx.fillRect(x, y, cellSize, cellSize);
+      // Elk paneel apart tekenen.
+      for (const panel of LAYOUT.panels) {
+        // Welke sensoren tellen mee voor dit paneel?
+        // separatePanels = true  -> alleen de sensoren van dit paneel
+        // separatePanels = false -> alle sensoren van de hele mat
+        const panelPoints = HEATMAP.separatePanels
+          ? points.filter((p) => p.panel === panel.name)
+          : points;
+
+        // Loop over de tegeltjes binnen dit paneel.
+        const top = panel.y;
+        const bottom = panel.y + panel.h;
+        for (let y = top; y < bottom; y += cellSize) {
+          const h = Math.min(cellSize, bottom - y); // laatste rij niet over de rand
+          for (let x = 0; x < width; x += cellSize) {
+            const value = estimate(x + cellSize / 2, y + h / 2, panelPoints);
+            ctx.fillStyle = colorFor(value);
+            ctx.fillRect(x, y, cellSize, h);
+          }
         }
       }
     }
+    ctx.restore(); // knippen weer uit
 
-    // 4. Sensorposities tekenen: wit rondje met de naam erin.
-    if (HEATMAP.showSensors) {
-      for (const s of SENSORS) {
-        const cx = s.x * width;
-        const cy = s.y * height;
+    // --- 3. Stroken en sensoren (alleen als de schakelaar aan staat) ---
+    if (showLayout) {
+      // Stroken
+      for (const panel of LAYOUT.panels) {
+        for (const strip of panel.strips) {
+          ctx.beginPath();
+          ctx.roundRect(strip.x, strip.y, strip.w, strip.h, 0.3 * SCALE);
+          ctx.fillStyle = HEATMAP.stripColor;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = HEATMAP.stripBorder;
+          ctx.stroke();
+        }
+      }
+
+      // Sensoren: donker rondje met het kanaalnummer erin
+      const r = HEATMAP.sensorRadiusCm * SCALE;
+      for (const s of SENSOR_POSITIONS) {
         ctx.beginPath();
-        ctx.arc(cx, cy, 22, 0, Math.PI * 2); // Cirkel met straal 22 px
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
-        ctx.stroke();
+        ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = HEATMAP.sensorColor;
+        ctx.fill();
         ctx.fillStyle = "#ffffff";
-        ctx.font = "600 14px system-ui, sans-serif";
+        ctx.font = `500 ${Math.round(r)}px system-ui, sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(s.name, cx, cy);
+        ctx.fillText(String(s.channel), s.x, s.y);
       }
     }
-  }, [values]); // <- "teken opnieuw zodra values verandert"
+  }, [values, showLayout]);
 
   return (
     <canvas
       ref={canvasRef}
       className="heatmap"
-      width={HEATMAP.width}
-      height={HEATMAP.height}
+      width={LAYOUT.width}
+      height={LAYOUT.height}
     />
   );
 }

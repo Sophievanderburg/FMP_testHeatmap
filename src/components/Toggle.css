@@ -1,0 +1,60 @@
+/* =====================================================================
+   Toggle.css — OPMAAK VAN DE AAN/UIT-SCHAKELAAR
+   ===================================================================== */
+
+.toggle {
+  --toggle-on: #3e6e78; /* kleur als hij aan staat (petrol) */
+  --toggle-off: #b4b4b4; /* kleur als hij uit staat */
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 15px;
+}
+
+/* De echte checkbox verbergen (maar hij werkt nog wel) */
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* De baan */
+.toggle-track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--toggle-off);
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+/* Het bolletje */
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+/* Aan: baan petrol, bolletje naar rechts */
+.toggle input:checked + .toggle-track {
+  background: var(--toggle-on);
+}
+.toggle input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(20px);
+}
+
+/* Zichtbare rand bij bedienen met het toetsenbord (Tab) */
+.toggle input:focus-visible + .toggle-track {
+  outline: 2px solid var(--toggle-on);
+  outline-offset: 2px;
+}
