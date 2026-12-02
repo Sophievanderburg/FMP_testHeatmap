@@ -58,3 +58,26 @@
   outline: 2px solid var(--toggle-on);
   outline-offset: 2px;
 }
+
+/* Tekst vóór de schakelaar: de volgorde omdraaien */
+.toggle.toggle--label-first .toggle-label {
+  order: -1;
+}
+
+/* "Soft"-stijl zoals in het ontwerp van het therapeutscherm:
+   lichte baan, petrol bolletje */
+.toggle.toggle--soft {
+  --toggle-soft-track: #c7d4d6;
+  --toggle-soft-thumb: #276f7a;
+  font-size: 18px;
+}
+.toggle--soft .toggle-track,
+.toggle--soft input:checked + .toggle-track {
+  background: var(--toggle-soft-track);
+}
+.toggle--soft .toggle-thumb {
+  background: #9fb3b6; /* uit: grijs bolletje links */
+}
+.toggle--soft input:checked + .toggle-track .toggle-thumb {
+  background: var(--toggle-soft-thumb); /* aan: petrol bolletje rechts */
+}

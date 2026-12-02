@@ -9,6 +9,8 @@
 //   stats   -> { slope, diff, last } voor de debug-weergave
 //   variant -> "default" (cliëntscherm) of "overlay" (klein en wit, over
 //              het videobeeld op het therapeutscherm). Optioneel.
+//   showLabel -> trendlabel tonen? (optioneel, standaard true)
+//   showGraph -> lijngrafiek tonen? (optioneel, standaard true)
 // =====================================================================
 import "./IntensityGraph.css";
 import { INTENSITY, TREND, GRAPH, OVERLAY } from "../config.js";
@@ -19,6 +21,8 @@ export default function IntensityGraph({
   trend,
   stats,
   variant = "default",
+  showLabel = true,
+  showGraph = true,
 }) {
   const isOverlay = variant === "overlay";
 
@@ -96,62 +100,76 @@ export default function IntensityGraph({
 
   const label = TREND.labels[trend];
 
+  // Allebei uit? Dan tekenen we helemaal niets.
+  if (!showLabel && !showGraph) return null;
+
   return (
     <div className={`intensity ${isOverlay ? "intensity--overlay" : ""}`}>
-      {/* Kop: titel + label met pijltje */}
-      <div className="intensity-title">Movement Intensity</div>
-      <div className="intensity-trend">
-        {label.arrow && <span className="intensity-arrow">{label.arrow}</span>}
-        {label.text}
-      </div>
+      {/* Kop: titel (altijd, zolang label of grafiek zichtbaar is) */}
+      <div className="intensity-title">Bewegingsintensiteit</div>
+
+      {/* Label met pijltje */}
+      {showLabel && (
+        <div className="intensity-trend">
+          {label.arrow && (
+            <span className="intensity-arrow">{label.arrow}</span>
+          )}
+          {label.text}
+        </div>
+      )}
 
       {/* De grafiek zelf (SVG = tekening die meeschaalt met de schermbreedte) */}
-      <svg className="intensity-graph" viewBox={`0 0 ${width} ${totalHeight}`}>
-        {/* Assen: links (verticaal) en onder (horizontaal) */}
-        <line
-          className="intensity-axis"
-          x1="1"
-          y1="0"
-          x2="1"
-          y2={height}
-          stroke={GRAPH.axisColor}
-          strokeWidth="2"
-        />
-        <line
-          className="intensity-axis"
-          x1="0"
-          y1={height}
-          x2={width}
-          y2={height}
-          stroke={GRAPH.axisColor}
-          strokeWidth="2"
-        />
-
-        {/* De lijn van de intensiteit */}
-        {history.length > 1 && (
-          <path
-            className="intensity-line"
-            d={path}
-            fill="none"
-            stroke={GRAPH.lineColor}
-            strokeWidth={GRAPH.lineWidth}
-            strokeLinejoin="round"
+      {showGraph && (
+        <svg
+          className="intensity-graph"
+          viewBox={`0 0 ${width} ${totalHeight}`}
+        >
+          {/* Assen: links (verticaal) en onder (horizontaal) */}
+          <line
+            className="intensity-axis"
+            x1="1"
+            y1="0"
+            x2="1"
+            y2={height}
+            stroke={GRAPH.axisColor}
+            strokeWidth="2"
           />
-        )}
+          <line
+            className="intensity-axis"
+            x1="0"
+            y1={height}
+            x2={width}
+            y2={height}
+            stroke={GRAPH.axisColor}
+            strokeWidth="2"
+          />
 
-        {/* Tijdlabels onder de x-as (-4:00, -2:00, Now) */}
-        {GRAPH.xTicks.map(([secondsAgo, text]) => (
-          <text
-            key={text}
-            x={xFor(secondsAgo)}
-            y={height + 18}
-            textAnchor={secondsAgo === 0 ? "end" : "middle"}
-            className="intensity-tick"
-          >
-            {text}
-          </text>
-        ))}
-      </svg>
+          {/* De lijn van de intensiteit */}
+          {history.length > 1 && (
+            <path
+              className="intensity-line"
+              d={path}
+              fill="none"
+              stroke={GRAPH.lineColor}
+              strokeWidth={GRAPH.lineWidth}
+              strokeLinejoin="round"
+            />
+          )}
+
+          {/* Tijdlabels onder de x-as (-4:00, -2:00, Now) */}
+          {GRAPH.xTicks.map(([secondsAgo, text]) => (
+            <text
+              key={text}
+              x={xFor(secondsAgo)}
+              y={height + 18}
+              textAnchor={secondsAgo === 0 ? "end" : "middle"}
+              className="intensity-tick"
+            >
+              {text}
+            </text>
+          ))}
+        </svg>
+      )}
 
       {/* Debug-getallen om drempels af te stellen (aan/uit in config.js) */}
       {TREND.showDebug && !isOverlay && (

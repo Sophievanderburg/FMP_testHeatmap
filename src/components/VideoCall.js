@@ -14,6 +14,8 @@
 //  Props:
 //   values    -> meetwaarden per kanaal (uit useSerialData)
 //   intensity -> { history, trend, stats } (uit useMovementIntensity)
+//   show      -> wat er over het beeld getoond wordt:
+//                { heatmap: true/false, label: true/false, graph: true/false }
 // =====================================================================
 import "./VideoCall.css";
 import { useState } from "react";
@@ -23,7 +25,7 @@ import IntensityGraph from "./IntensityGraph.js";
 import CameraFeed from "./CameraFeed.js";
 import CameraButton from "./CameraButton.js";
 
-export default function VideoCall({ values, intensity }) {
+export default function VideoCall({ values, intensity, show }) {
   const { history, trend, stats } = intensity;
 
   // Staat de camera aan? Begint zoals ingesteld in config.js.
@@ -34,6 +36,9 @@ export default function VideoCall({ values, intensity }) {
   // camera echt uitgezet en gaat ook het lampje naast je webcam uit.
   const cameraInMain = cameraOn && CAMERA.position === "video";
   const cameraInSmall = cameraOn && CAMERA.position === "caller";
+
+  // Staat er iets aan? Zo niet, dan ook geen schaduw linksonder.
+  const showAnyData = show.heatmap || show.label || show.graph;
 
   return (
     <div className="videocall">
@@ -48,18 +53,24 @@ export default function VideoCall({ values, intensity }) {
         <CameraButton isOn={cameraOn} onToggle={() => setCameraOn(!cameraOn)} />
       </div>
 
-      <div className="data">
-        {/* Inhoud linksonder: mat links, label + grafiek ernaast */}
-        <div className="data-content">
-          <Heatmap values={values} className="heatmap--overlay" />
-          <IntensityGraph
-            history={history}
-            trend={trend}
-            stats={stats}
-            variant="overlay"
-          />
+      {showAnyData && (
+        <div className="data">
+          {/* Inhoud linksonder: mat links, label + grafiek ernaast */}
+          <div className="data-content">
+            {show.heatmap && (
+              <Heatmap values={values} className="heatmap--overlay" />
+            )}
+            <IntensityGraph
+              history={history}
+              trend={trend}
+              stats={stats}
+              variant="overlay"
+              showLabel={show.label}
+              showGraph={show.graph}
+            />
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

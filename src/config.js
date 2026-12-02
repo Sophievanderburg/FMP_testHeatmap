@@ -150,7 +150,7 @@ export const TREND = {
 
   // Tekst en pijltje per label. Pas hier de woorden aan als je wilt.
   labels: {
-    measuring: { text: "Measuring…", arrow: "" },
+    measuring: { text: "No data yet...", arrow: "" },
     increasing: { text: "Increasing", arrow: "↗" },
     decreasing: { text: "Decreasing", arrow: "↘" },
     stable: { text: "Stable", arrow: "→" },
@@ -205,6 +205,7 @@ export const GRAPH = {
 export const OVERLAY = {
   graphWidth: 200, // breedte van de tekening (tekenruimte, niet schermpixels)
   graphHeight: 70, // hoogte van het lijngebied
+  show: { heatmap: true, label: true, graph: true },
 };
 
 // =====================================================================
