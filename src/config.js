@@ -206,3 +206,15 @@ export const OVERLAY = {
   graphWidth: 200, // breedte van de tekening (tekenruimte, niet schermpixels)
   graphHeight: 70, // hoogte van het lijngebied
 };
+
+// =====================================================================
+//  CAMERA (op het therapeutscherm)
+// =====================================================================
+export const CAMERA = {
+  // In welk vak komt je eigen camerabeeld?
+  //  "video"  -> het grote beeld (handig voor demo's: jij zit op de mat)
+  //  "caller" -> het kleine beeld rechtsonder (zoals bij Zoom/Teams)
+  position: "video",
+  // Gespiegeld, zoals in een spiegel?
+  mirror: true,
+};
