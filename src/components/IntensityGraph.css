@@ -1,57 +1,31 @@
 .intensity {
-  margin-top: 32px;
+  width: 11em; /* breedte van het grafiekje */
+  color: #ffffff; /* alle tekst wit */
   text-shadow: 0 0 7px black;
 }
 .intensity-title {
-  font-size: 14px;
-  color: #666;
+  font-size: 13px;
 }
 .intensity-trend {
-  font-size: 28px;
-  margin: 2px 0 12px;
+  font-size: 30px;
+  margin: 0 0 8px;
 }
 .intensity-arrow {
   margin-right: 8px;
 }
 .intensity-graph {
   display: block;
-  width: 100%;
+  width: 100%; /* schaalt mee met .intensity */
   height: auto;
   overflow: visible;
   margin-top: 8px;
 }
 .intensity-tick {
   font-size: 13px;
-  fill: #666;
+  fill: #ffffff;
 }
 .intensity-debug {
   margin-top: 8px;
   font-size: 12px;
-  color: #999;
   font-variant-numeric: tabular-nums;
-}
-
-/* =====================================================================
-   OVERLAY-VARIANT — klein en wit, over het videobeeld
-   ===================================================================== */
-.intensity.intensity--overlay {
-  margin-top: 0;
-  width: 11em; /* breedte van het grafiekje */
-  color: #ffffff; /* alle tekst wit */
-}
-.intensity--overlay .intensity-title {
-  font-size: 13px;
-  color: #ffffff;
-}
-.intensity--overlay .intensity-trend {
-  font-size: 30px;
-  margin: 0 0 8px;
-}
-.intensity--overlay .intensity-tick {
-  fill: #ffffff;
-}
-/* Lijn en assen wit (overschrijft de kleuren uit config.js) */
-.intensity--overlay .intensity-line,
-.intensity--overlay .intensity-axis {
-  stroke: #ffffff;
 }

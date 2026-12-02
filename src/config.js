@@ -166,11 +166,11 @@ export const TREND = {
 //  GRAFIEK (uiterlijk)
 // =====================================================================
 export const GRAPH = {
-  width: 1600, // breedte in pixels (zelfde als de heatmap)
-  height: 120, // hoogte van het lijngebied in pixels
-  lineColor: "#222222", // kleur van de lijn
+  width: 260, // breedte van de tekening (tekenruimte, niet schermpixels)
+  height: 120, // hoogte van het lijngebied
+  lineColor: "#ffffff", // kleur van de lijn (wit, over het videobeeld)
   lineWidth: 2, // dikte van de lijn
-  axisColor: "#999999", // kleur van de assen
+  axisColor: "#ffffff", // kleur van de assen
 
   // Labels onder de x-as: [seconden geleden, tekst]
   xTicks: [
@@ -200,11 +200,10 @@ export const GRAPH = {
 };
 
 // =====================================================================
-//  OVERLAY OP HET THERAPEUTSCHERM (klein grafiekje over het videobeeld)
+//  WAT IS ER ZICHTBAAR OP HET THERAPEUTSCHERM?
 // =====================================================================
-export const OVERLAY = {
-  graphWidth: 200, // breedte van de tekening (tekenruimte, niet schermpixels)
-  graphHeight: 70, // hoogte van het lijngebied
+//  Stand van de schakelaars onder de videocall bij het openen.
+export const DATA_DISPLAY = {
   show: { heatmap: true, label: true, graph: true },
 };
 

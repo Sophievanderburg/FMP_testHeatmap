@@ -11,8 +11,7 @@
 //  Props:
 //   values     -> meetwaarden per kanaal, bijv. { 0: 123, 1: 456, ... }
 //   showLayout -> true = stroken en sensoren tonen, false = alleen heatmap
-//   className  -> extra CSS-klasse, bijv. "heatmap--overlay" voor het
-//                 kleine formaat op het therapeutscherm (optioneel)
+//   className  -> extra CSS-klasse, voor een andere stijl (optioneel)
 // =====================================================================
 import "./Heatmap.css";
 import { useEffect, useRef } from "react";

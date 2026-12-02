@@ -31,7 +31,7 @@ const SCREENS = [
 
 export default function App() {
   // Welk scherm staat nu open? Begint op "therapist".
-  const [screen, setScreen] = useState("therapist");
+  const [screen, setScreen] = useState("client");
 
   // De data. Straks wissel je useSerialData() om naar useWebSocketData()
   // om via wifi te werken.
@@ -50,9 +50,7 @@ export default function App() {
       {screen === "therapist" && (
         <TherapistScreen serial={serial} intensity={intensity} />
       )}
-      {screen === "client" && (
-        <ClientScreen serial={serial} intensity={intensity} />
-      )}
+      {screen === "client" && <ClientScreen serial={serial} />}
 
       <footer></footer>
     </>

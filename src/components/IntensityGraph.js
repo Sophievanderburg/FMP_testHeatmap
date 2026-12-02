@@ -7,29 +7,22 @@
 //   history -> [{ time, value }, ...] uit useMovementIntensity
 //   trend   -> labelsleutel, bijv. "stable"
 //   stats   -> { slope, diff, last } voor de debug-weergave
-//   variant -> "default" (cliëntscherm) of "overlay" (klein en wit, over
-//              het videobeeld op het therapeutscherm). Optioneel.
 //   showLabel -> trendlabel tonen? (optioneel, standaard true)
 //   showGraph -> lijngrafiek tonen? (optioneel, standaard true)
 // =====================================================================
 import "./IntensityGraph.css";
-import { INTENSITY, TREND, GRAPH, OVERLAY } from "../config.js";
+import { INTENSITY, TREND, GRAPH } from "../config.js";
 import { movingAverage, smoothPath } from "../utils/smooth.js";
 
 export default function IntensityGraph({
   history,
   trend,
   stats,
-  variant = "default",
   showLabel = true,
   showGraph = true,
 }) {
-  const isOverlay = variant === "overlay";
-
-  // Afmetingen van de tekening. De overlay is kleiner, met eigen maten
-  // uit config.js (anders wordt de lijn heel plat en de tekst piepklein).
-  const width = isOverlay ? OVERLAY.graphWidth : GRAPH.width;
-  const height = isOverlay ? OVERLAY.graphHeight : GRAPH.height;
+  // Afmetingen van de tekening (tekenruimte, zie GRAPH in config.js).
+  const { width, height } = GRAPH;
   const tickSpace = 24; // ruimte onder de grafiek voor de tijdlabels
   const totalHeight = height + tickSpace;
   const windowSeconds = INTENSITY.windowSeconds;
@@ -104,7 +97,7 @@ export default function IntensityGraph({
   if (!showLabel && !showGraph) return null;
 
   return (
-    <div className={`intensity ${isOverlay ? "intensity--overlay" : ""}`}>
+    <div className="intensity">
       {/* Kop: titel (altijd, zolang label of grafiek zichtbaar is) */}
       <div className="intensity-title">Bewegingsintensiteit</div>
 
@@ -169,14 +162,6 @@ export default function IntensityGraph({
             </text>
           ))}
         </svg>
-      )}
-
-      {/* Debug-getallen om drempels af te stellen (aan/uit in config.js) */}
-      {TREND.showDebug && !isOverlay && (
-        <div className="intensity-debug">
-          laatste seconde: {Math.round(stats.last)} · helling:{" "}
-          {stats.slope.toFixed(1)}/s · recent − basis: {Math.round(stats.diff)}
-        </div>
       )}
     </div>
   );
