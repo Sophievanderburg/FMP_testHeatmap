@@ -53,10 +53,10 @@ export const SENSORS = [
 ];
 
 export const LEVELS = [
-  { max: 30, color: "#3B82F6", label: "Geen druk" }, // blauw
-  { max: 150, color: "#22C55E", label: "Weinig druk" }, // groen
-  { max: 300, color: "#EAB308", label: "Meer druk" }, // geel
-  { max: Infinity, color: "#EF4444", label: "Veel druk" }, // rood
+  { max: 30, color: "#144656", label: "Geen druk" }, // blauw
+  { max: 150, color: "#519CA8", label: "Weinig druk" }, // groen
+  { max: 300, color: "#F1896F", label: "Meer druk" }, // geel
+  { max: Infinity, color: "#F04D23", label: "Veel druk" }, // rood
 ];
 
 // Instellingen voor de heatmap.

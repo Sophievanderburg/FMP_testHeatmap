@@ -70,7 +70,7 @@ export default function ClientNotes() {
           className="client-notes-input"
           value={text}
           onChange={(event) => setText(event.target.value)}
-          placeholder="Write your notes here. Every new line becomes a bullet point."
+          placeholder="Write your notes here."
           autoFocus
           aria-label="Your notes"
         />
