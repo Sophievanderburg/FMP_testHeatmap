@@ -83,7 +83,9 @@ export default function App() {
           onJoin={joinCall}
         />
       )}
-      {screen === "client" && <ClientScreen serial={serial} />}
+      {screen === "client" && (
+        <ClientScreen serial={serial} callSettings={callSettings} />
+      )}
       {screen === "therapist" && (
         <TherapistScreen
           serial={serial}

@@ -14,6 +14,8 @@
 //  Props:
 //   values    -> meetwaarden per kanaal (uit useSerialData)
 //   intensity -> { history, trend, stats } (uit useMovementIntensity)
+//   cameraPosition -> waar je eigen camera komt: "video" (groot) of
+//                     "caller" (klein rechtsonder). Standaard: CAMERA.position
 //   cameraStartsOn -> staat de camera aan bij het openen? (keuze uit de lobby)
 //   cameraDeviceId -> welke camera (keuze uit de lobby; leeg = standaard)
 //   show      -> wat er over het beeld getoond wordt:
@@ -27,10 +29,19 @@ import IntensityGraph from "./IntensityGraph.js";
 import CameraFeed from "./CameraFeed.js";
 import CameraButton from "./CameraButton.js";
 
+// Lege waarden voor als er (nog) geen sensordata is, bijv. op het cliëntscherm.
+const NO_INTENSITY = {
+  history: [],
+  trend: "measuring",
+  stats: { slope: 0, diff: 0, last: 0 },
+};
+const NO_DATA = { heatmap: false, label: false, graph: false };
+
 export default function VideoCall({
-  values,
-  intensity,
-  show,
+  values = {},
+  intensity = NO_INTENSITY,
+  show = NO_DATA,
+  cameraPosition = CAMERA.position,
   cameraStartsOn = CAMERA.startOn,
   cameraDeviceId = "",
 }) {
@@ -42,8 +53,8 @@ export default function VideoCall({
   // In welk vak komt de camera? (alleen als hij aan staat)
   // Staat hij uit, dan wordt CameraFeed niet getoond. Daardoor wordt de
   // camera echt uitgezet en gaat ook het lampje naast je webcam uit.
-  const cameraInMain = cameraOn && CAMERA.position === "video";
-  const cameraInSmall = cameraOn && CAMERA.position === "caller";
+  const cameraInMain = cameraOn && cameraPosition === "video";
+  const cameraInSmall = cameraOn && cameraPosition === "caller";
 
   // Staat er iets aan? Zo niet, dan ook geen schaduw linksonder.
   const showAnyData = show.heatmap || show.label || show.graph;

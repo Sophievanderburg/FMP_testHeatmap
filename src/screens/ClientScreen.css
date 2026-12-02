@@ -1,10 +1,53 @@
 /* =====================================================================
-   ClientScreen.css — OPMAAK VAN HET CLIËNTSCHERM (indeling)
-   Hoe de onderdelen op dit scherm ten opzichte van elkaar staan.
+   ClientScreen.css — INDELING VAN HET CLIËNTSCHERM
+   Zelfde raster als het therapeutscherm: videocall links (4 van de 6
+   kolommen), twee vakken rechts boven elkaar.
    ===================================================================== */
 
-/* Kolom met heatmap, legenda en grafiek */
-.heatmap-wrapper {
-  margin-top: 32px;
-  max-width: 1600px; /* Zelfde breedte als HEATMAP.width in config.js */
+.client-screen {
+  height: 90vh;
+  padding: 0 2.5em;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 1em;
+}
+
+/* Links: videocall over de hele hoogte */
+.client-video-area {
+  grid-column: 1 / 5;
+  grid-row: 1 / 7;
+  display: flex;
+  min-height: 0;
+}
+.client-video-area .videocall {
+  flex: 1;
+}
+
+/* Rechts: de twee witte vakken */
+.client-screen .panel {
+  background: #ffffff;
+  border-radius: 2em;
+  padding: 1em 1.5em;
+  overflow-y: auto; /* scrollen als de inhoud te lang wordt */
+  min-height: 0;
+}
+
+/* Bovenste vak: documenten (iets kleiner, zoals in het ontwerp) */
+.client-screen .documents {
+  grid-column: 5 / 7;
+  grid-row: 1 / 3;
+}
+
+/* Onderste vak: notities (rest van de hoogte) */
+.client-screen .client-notes {
+  grid-column: 5 / 7;
+  grid-row: 3 / 7;
+}
+
+/* Titels van de vakken: in het midden, zoals EPR en NOTES bij de therapeut */
+.client-screen .panel-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 400;
 }

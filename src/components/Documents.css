@@ -1,0 +1,57 @@
+/* =====================================================================
+   Documents.css — OPMAAK VAN DE DOCUMENTENLIJST
+   ===================================================================== */
+
+.documents {
+  --documents-petrol: #276f7a;
+}
+
+.documents-table {
+  width: 100%;
+  border-collapse: collapse; /* geen dubbele randen tussen cellen */
+  margin-top: 1em;
+}
+
+/* Kolomkoppen: klein en rustig */
+.documents-table th {
+  text-align: left;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.documents-table td {
+  padding: 0.35em 0;
+  font-size: 20px;
+  vertical-align: middle;
+}
+
+/* Kolom met het bestand-icoontje */
+.documents-icon {
+  width: 2.2em;
+  color: var(--documents-petrol);
+}
+.documents-icon svg {
+  display: block;
+}
+
+/* Datum rechts uitlijnen */
+.documents-table .documents-date {
+  text-align: right;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+/* De link: petrol en onderstreept, zoals in het ontwerp */
+.documents-table a {
+  color: var(--documents-petrol);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.documents-table a:hover {
+  filter: brightness(1.2);
+}
+.documents-table a:focus-visible {
+  outline: 2px solid var(--documents-petrol);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

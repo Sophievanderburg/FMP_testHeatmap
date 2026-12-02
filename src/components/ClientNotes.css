@@ -1,0 +1,76 @@
+/* =====================================================================
+   ClientNotes.css — OPMAAK VAN HET NOTITIEVAK VAN DE CLIËNT
+   ===================================================================== */
+
+.client-notes {
+  --client-notes-petrol: #276f7a;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Titel in het midden, pen-knop rechts */
+.client-notes-header {
+  position: relative;
+}
+.client-notes-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%); /* verticaal gelijk met de titel */
+
+  display: flex;
+  background: none;
+  border: none;
+  padding: 0.25em;
+  border-radius: 0.4em;
+  color: var(--client-notes-petrol);
+  cursor: pointer;
+}
+.client-notes-toggle:hover {
+  background: rgba(39, 111, 122, 0.1);
+}
+.client-notes-toggle:focus-visible {
+  outline: 2px solid var(--client-notes-petrol);
+  outline-offset: 2px;
+}
+/* Aan het schrijven: knop gevuld, zodat je ziet dat de bewerkmodus aan staat */
+.client-notes-toggle[aria-pressed="true"] {
+  background: var(--client-notes-petrol);
+  color: #ffffff;
+}
+
+/* Lezen: opsommingslijst */
+.client-notes-list {
+  margin-top: 1.2em;
+  padding-left: 1.4em; /* ruimte voor de bolletjes */
+  line-height: 1.6;
+  font-size: 18px;
+}
+.client-notes-list li {
+  list-style: disc;
+}
+
+.client-notes-empty {
+  margin-top: 1.2em;
+  color: #777;
+  font-size: 18px;
+}
+
+/* Schrijven: tekstvak dat de rest van het vak vult */
+.client-notes-input {
+  flex: 1; /* alle hoogte die over is */
+  margin-top: 1em;
+  min-height: 8em;
+  padding: 0.75em;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.6;
+  color: inherit;
+  border: 2px solid var(--client-notes-petrol);
+  border-radius: 1em;
+  resize: none; /* geen sleephoekje */
+}
+.client-notes-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(39, 111, 122, 0.2);
+}
