@@ -76,11 +76,11 @@ export default function ClientNotes() {
         />
       ) : lines.length > 0 ? (
         // Lezen: elke regel een opsommingspunt
-        <ul className="client-notes-list">
+        <div className="client-notes-list">
           {lines.map((line, index) => (
-            <li key={index}>{line}</li>
+            <p key={index}>{line}</p>
           ))}
-        </ul>
+        </div>
       ) : (
         // Nog niets geschreven
         <p className="client-notes-empty">

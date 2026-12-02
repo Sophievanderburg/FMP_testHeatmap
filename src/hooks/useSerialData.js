@@ -34,7 +34,12 @@ export function useSerialData() {
   // Hier bewaren we een "opruim"-functie, zodat de ping-timer stopt als de
   // app afgesloten wordt. (useRef = onthouden zonder opnieuw te tekenen.)
   const cleanupRef = useRef(() => {});
-  useEffect(() => () => cleanupRef.current(), []);
+  useEffect(
+    () => () => {
+      cleanupRef.current();
+    },
+    [],
+  );
 
   const connect = useCallback(async () => {
     // Web Serial werkt alleen in Chrome en Edge (niet in Safari/Firefox).
@@ -48,6 +53,9 @@ export function useSerialData() {
 
     let writer = null; // Hiermee schrijven we naar de ESP32
     let heartbeat = null; // De timer die elke seconde "PING" stuurt
+    let port = null; // De USB-poort (onthouden om hem netjes te sluiten)
+    let reader = null; // Hiermee lezen we van de ESP32
+    let confirmed = false; // Hebben we al goede data gezien?
 
     // Stuurt één bericht naar de ESP32 (met '\n' erachter = einde bericht).
     async function send(message) {
@@ -59,11 +67,24 @@ export function useSerialData() {
       }
     }
 
-    // Alles netjes stoppen.
-    function cleanup() {
+    // Alles netjes stoppen, en de poort sluiten zodat je later opnieuw
+    // kunt verbinden. Elke stap in een eigen try: als de kabel eruit is,
+    // kan sluiten zelf ook mislukken, en dat is dan niet erg.
+    async function cleanup() {
       clearInterval(heartbeat);
       heartbeat = null;
+      try {
+        reader?.releaseLock();
+      } catch {}
+      try {
+        writer?.releaseLock();
+      } catch {}
+      try {
+        await port?.close();
+      } catch {}
+      reader = null;
       writer = null;
+      port = null;
     }
     cleanupRef.current = cleanup;
 
@@ -71,25 +92,26 @@ export function useSerialData() {
       setStatus("connecting");
 
       // Laat de gebruiker de poort van de ESP32 kiezen (bijv. usbmodem...).
-      const port = await navigator.serial.requestPort();
+      port = await navigator.serial.requestPort();
       await port.open({ baudRate: BAUD_RATE });
       setError(null);
 
       // --- Schrijven: tekst omzetten naar bytes en naar de ESP32 sturen ---
       const encoder = new TextEncoderStream();
-      encoder.readable.pipeTo(port.writable);
+      // .catch(): valt de verbinding weg, dan geeft deze "doorstroom" een fout.
+      // Die vangen we hier op, anders toont React een rood foutscherm.
+      encoder.readable.pipeTo(port.writable).catch(() => {});
       writer = encoder.writable.getWriter();
       await send("CONNECTING"); // Lampje gaat wit knipperen
 
       // --- Lezen: bytes van de ESP32 omzetten naar tekst ---
       const decoder = new TextDecoderStream();
-      port.readable.pipeTo(decoder.writable);
-      const reader = decoder.readable.getReader();
+      port.readable.pipeTo(decoder.writable).catch(() => {}); // zie hierboven
+      reader = decoder.readable.getReader();
 
       // Tekst komt in stukjes binnen, niet per hele regel. Daarom bewaren we
       // alles in 'buffer' en verwerken we alleen regels die compleet zijn.
       let buffer = "";
-      let confirmed = false; // Hebben we al goede data gezien?
 
       while (true) {
         const { value, done } = await reader.read();
@@ -116,14 +138,27 @@ export function useSerialData() {
           }
         }
       }
-      cleanup();
+      await cleanup();
       setStatus("disconnected");
     } catch (err) {
-      // Meest voorkomende oorzaken: Serial Monitor staat nog open,
-      // of je hebt in het keuzevenster op "Annuleren" geklikt.
-      cleanup();
-      setStatus("error");
-      setError(err.message + " (staat de Serial Monitor nog open?)");
+      await cleanup();
+
+      if (confirmed || err.name === "NetworkError") {
+        // De verbinding WAS er, maar is weggevallen (kabel eruit, mat uit).
+        // Geen foutmelding: de status springt gewoon naar "niet verbonden".
+        // De rest van de app (zoals de videocall) gaat gewoon door.
+        setStatus("disconnected");
+        setError(null);
+      } else if (err.name === "NotFoundError") {
+        // In het keuzevenster op "Annuleren" geklikt: niets aan de hand.
+        setStatus("disconnected");
+        setError(null);
+      } else {
+        // Verbinden lukte niet. Meest voorkomende oorzaak: de Serial
+        // Monitor in Arduino staat nog open.
+        setStatus("error");
+        setError(err.message + " (staat de Serial Monitor nog open?)");
+      }
     }
   }, []);
 

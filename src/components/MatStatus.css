@@ -1,0 +1,60 @@
+/* =====================================================================
+   MatStatus.css — OPMAAK VAN DE MATSTATUS
+   De kleur geldt voor de tekst én het icoontje.
+   ===================================================================== */
+
+.mat-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 16px;
+}
+
+.mat-status-icon {
+  flex-shrink: 0;
+}
+
+/* Verbonden: petrol */
+.mat-status--ok {
+  color: #276f7a;
+}
+
+/* Niet verbonden: oranjerood, zelfde als de waarschuwing bij de therapeut */
+.mat-status--warning {
+  color: #f04d23;
+}
+
+/* Bezig met verbinden: grijs, met een draaiend icoontje */
+.mat-status--busy {
+  color: #777777;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mat-status--busy .mat-status-icon {
+    animation: mat-status-spin 1s linear infinite;
+  }
+}
+@keyframes mat-status-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Knop naast de status om (opnieuw) te verbinden */
+.mat-status-button {
+  margin-left: 0.8em;
+  font: inherit;
+  font-size: 16px;
+  color: #ffffff;
+  background: #276f7a;
+  border: none;
+  border-radius: 0.4em;
+  padding: 0.35em 1em;
+  cursor: pointer;
+}
+.mat-status-button:hover {
+  filter: brightness(1.1);
+}
+.mat-status-button:focus-visible {
+  outline: 2px solid #276f7a;
+  outline-offset: 3px;
+}

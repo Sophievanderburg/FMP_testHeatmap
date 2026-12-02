@@ -3,7 +3,7 @@
 //
 //  Links:  de videocall. Het grote beeld is de therapeut; de cliënt ziet
 //          zichzelf klein rechtsonder. Geen sensordata in beeld: die is
-//          alleen voor de therapeut.
+//          alleen voor de therapeut. Eronder: of de mat verbonden is.
 //  Rechts: werkbladen/documenten en een notitievak voor de cliënt.
 //
 //  Props:
@@ -14,6 +14,7 @@ import "./ClientScreen.css";
 import VideoCall from "../components/VideoCall.js";
 import Documents from "../components/Documents.js";
 import ClientNotes from "../components/ClientNotes.js";
+import MatStatus from "../components/MatStatus.js";
 
 // Geen heatmap, label of grafiek op het cliëntscherm.
 const HIDE_DATA = { heatmap: false, label: false, graph: false };
@@ -29,6 +30,11 @@ export default function ClientScreen({ serial, callSettings }) {
           cameraStartsOn={callSettings.cameraOn}
           cameraDeviceId={callSettings.cameraDeviceId}
         />
+
+        {/* Onder de videocall: is de mat verbonden? */}
+        <div className="client-mat-status">
+          <MatStatus status={serial.status} onConnect={serial.connect} />
+        </div>
       </div>
 
       <Documents />
