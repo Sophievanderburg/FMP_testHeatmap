@@ -57,14 +57,11 @@ export default function VideoCall({ values, intensity, show }) {
         <div className="data">
           {/* Inhoud linksonder: mat links, label + grafiek ernaast */}
           <div className="data-content">
-            {show.heatmap && (
-              <Heatmap values={values} className="heatmap--overlay" />
-            )}
+            {show.heatmap && <Heatmap values={values} />}
             <IntensityGraph
               history={history}
               trend={trend}
               stats={stats}
-              variant="overlay"
               showLabel={show.label}
               showGraph={show.graph}
             />

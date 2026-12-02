@@ -1,0 +1,14 @@
+.mat-warning {
+  --warning-color: #f04d23; /* oranjerood */
+
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--warning-color); /* geldt voor tekst én icoontje */
+  font-size: 16px;
+}
+
+/* Icoontje niet laten krimpen als er weinig ruimte is */
+.mat-warning svg {
+  flex-shrink: 0;
+}
