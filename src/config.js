@@ -217,4 +217,6 @@ export const CAMERA = {
   position: "video",
   // Gespiegeld, zoals in een spiegel?
   mirror: true,
+  // Staat de camera aan als je het therapeutscherm opent?
+  startOn: true,
 };

@@ -43,3 +43,14 @@
   align-items: flex-end; /* mat en grafiek staan op dezelfde onderlijn */
   gap: 1.5em;
 }
+
+/* --- Knoppen rechtsboven (camera, later ook microfoon/ophangen) --- */
+.call-controls {
+  position: absolute;
+  top: 1.5em;
+  right: 1.5em;
+  z-index: 2; /* boven het camerabeeld en de schaduw */
+  display: flex;
+  flex-direction: column; /* knoppen onder elkaar, zoals in het ontwerp */
+  gap: 0.6em;
+}

@@ -1,0 +1,46 @@
+/* =====================================================================
+   CameraButton.css — OPMAAK VAN DE KNOPPEN IN DE VIDEOCALL
+   De klasse .call-button kun je later ook gebruiken voor de microfoon-
+   en ophangknop, zodat ze er allemaal hetzelfde uitzien.
+   ===================================================================== */
+
+.call-button {
+  --call-button-bg: #276f7a;
+  --call-button-off-bg: #c4d3d6;
+
+  width: 3em;
+  height: 3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--call-button-bg);
+  color: #ffffff; /* kleur van het icoontje */
+  border: none;
+  border-radius: 0.6em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.1s;
+}
+
+.call-button:hover {
+  filter: brightness(1.15);
+}
+
+.call-button:active {
+  transform: scale(0.95); /* klein "indruk"-effect */
+}
+
+/* Camera uit: lichte knop met donker icoontje, zodat je het meteen ziet */
+.call-button.is-off {
+  background: var(--call-button-off-bg);
+  color: var(--call-button-bg);
+}
+
+/* Zichtbare rand bij bedienen met het toetsenbord (Tab) */
+.call-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
