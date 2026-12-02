@@ -10,7 +10,7 @@
 //   intensity -> { history, trend, stats } uit useMovementIntensity
 // =====================================================================
 import "./TherapistScreen.css";
-import EpdList from "../components/Epd.js";
+import EprList from "../components/Epr.js";
 import Notes from "../components/Notes.js";
 import VideoCall from "../components/VideoCall.js";
 
@@ -18,7 +18,7 @@ export default function TherapistScreen({ serial, intensity }) {
   return (
     <main className="therapist-screen">
       <VideoCall values={serial.values} intensity={intensity} />
-      <EpdList />
+      <EprList />
       <Notes />
     </main>
   );

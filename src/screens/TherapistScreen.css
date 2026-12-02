@@ -19,7 +19,7 @@
 }
 
 .videocall,
-.epd,
+.epr,
 .notes {
   width: calc(100% - 3em); /* to compensate the padding */
   height: calc(100% - 2em);
@@ -36,7 +36,7 @@
   position: relative;
 }
 
-.epd {
+.epr {
   grid-column: 5/7;
   grid-row: 1/4;
   overflow-y: scroll;

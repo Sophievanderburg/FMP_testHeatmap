@@ -1,0 +1,17 @@
+{
+  "eprItems": {
+    "name": "Kira van den Duinen",
+    "birthday": "11-04-1990",
+    "diagnosis": "Depression",
+    "complaints": {
+      "0": "Sadness",
+      "1": "Tiredness",
+      "2": "Panic attacks"
+    },
+    "treatment": {
+      "0": "Cognitive Behavioral Therapy",
+      "1": "Medication"
+    },
+    "Goals": ["Sleep less, more energy", "Become more happy", "Less anxious"]
+  }
+}

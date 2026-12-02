@@ -1,26 +1,26 @@
 // =====================================================================
-//  EpdList.js — TOONT ALLE GEGEVENS UIT HET EPD
+//  EprList.js — TOONT ALLE GEGEVENS UIT HET EPR
 //  Voor elk onderdeel: de naam als <h2>, de waarde(n) als <p>.
 // =====================================================================
-import "./Epd.css";
-import epdData from "../assets/epd.json";
+import "./Epr.css";
+import eprData from "../assets/epr.json";
 
 // Maakt de eerste letter een hoofdletter: "diagnose" -> "Diagnose"
 function formatLabel(key) {
   return key.charAt(0).toUpperCase() + key.slice(1);
 }
 
-export default function EpdList() {
+export default function EprList() {
   // Object.entries maakt van het object een lijst met [naam, waarde]-paren:
   // [["name", "Kira..."], ["klachten", { 0: "Somberheid", ... }], ...]
-  const items = Object.entries(epdData.epdItems);
+  const items = Object.entries(eprData.eprItems);
 
   return (
-    <div className="epd">
-      <h1>EPD</h1>
+    <div className="epr">
+      <h1>EPR</h1>
       {items.map(([key, value]) => (
         // 'key' is nodig voor React bij lijsten; we gebruiken de naam
-        <div key={key} className="epd-item">
+        <div key={key} className="epr-item">
           <h2>{formatLabel(key)}</h2>
 
           {/* Is de waarde tekst? Eén <p>. Is het een groepje? Eén <p> per waarde. */}

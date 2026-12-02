@@ -150,12 +150,12 @@ export const TREND = {
 
   // Tekst en pijltje per label. Pas hier de woorden aan als je wilt.
   labels: {
-    measuring: { text: "Meten…", arrow: "" },
-    increasing: { text: "Toenemend", arrow: "↗" },
-    decreasing: { text: "Afnemend", arrow: "↘" },
-    stable: { text: "Stabiel", arrow: "→" },
-    spike: { text: "Piekend", arrow: "↑" },
-    dip: { text: "Abrupte dip", arrow: "↓" },
+    measuring: { text: "Measuring…", arrow: "" },
+    increasing: { text: "Increasing", arrow: "↗" },
+    decreasing: { text: "Decreasing", arrow: "↘" },
+    stable: { text: "Stable", arrow: "→" },
+    spike: { text: "Spike", arrow: "↑" },
+    dip: { text: "Dip", arrow: "↓" },
   },
 
   // Getallen achter het label tonen (handig tijdens testen).

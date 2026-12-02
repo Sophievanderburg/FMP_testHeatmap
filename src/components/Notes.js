@@ -34,7 +34,7 @@ export default function Notes() {
 
   return (
     <div className="notes">
-      <h1>Notities</h1>
+      <h1>Notes</h1>
       {notes.map((note, index) => {
         const isOpen = !!openNotes[note.title]; // !! = maak er true/false van
         const isLast = index === notes.length - 1; // laatste in de lijst?
@@ -49,7 +49,7 @@ export default function Notes() {
             >
               {/* Titel en datum samen: "Sessie 3 ~ 23-09-2026" */}
               <h2>
-                {note.title} <span>( {note.datum} )</span>
+                {note.title} <span>( {note.date} )</span>
               </h2>
               <Chevron open={isOpen} />
             </button>

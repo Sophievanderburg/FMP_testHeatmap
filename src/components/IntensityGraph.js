@@ -99,7 +99,7 @@ export default function IntensityGraph({
   return (
     <div className={`intensity ${isOverlay ? "intensity--overlay" : ""}`}>
       {/* Kop: titel + label met pijltje */}
-      <div className="intensity-title">Bewegingsintensiteit</div>
+      <div className="intensity-title">Movement Intensity</div>
       <div className="intensity-trend">
         {label.arrow && <span className="intensity-arrow">{label.arrow}</span>}
         {label.text}
