@@ -1,0 +1,46 @@
+/* =====================================================================
+   DeviceSelect.css — OPMAAK VAN HET KEUZEMENU (camera / microfoon)
+   ===================================================================== */
+
+.device-select {
+  position: relative; /* zodat het pijltje rechts kan staan */
+  display: flex;
+  align-items: center;
+  width: 20em;
+  max-width: 100%;
+}
+
+/* De standaard browseropmaak weghalen: alleen tekst + ons eigen pijltje */
+.device-select select {
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  border: none;
+  font: inherit;
+  font-size: 18px;
+  color: inherit;
+  padding: 0.25em 2em 0.25em 0;
+  cursor: pointer;
+  text-overflow: ellipsis; /* te lange naam: afkappen met ... */
+}
+
+.device-select select:focus-visible {
+  outline: 2px solid #276f7a;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.device-select-chevron {
+  position: absolute;
+  right: 0.25em;
+  pointer-events: none; /* klikken gaat "door" het pijltje heen */
+  color: #276f7a;
+}
+
+/* Uitgeschakeld: lichter */
+.device-select.is-disabled {
+  opacity: 0.4;
+}
+.device-select.is-disabled select {
+  cursor: default;
+}

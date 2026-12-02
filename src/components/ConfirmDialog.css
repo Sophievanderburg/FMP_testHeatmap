@@ -1,0 +1,64 @@
+/* =====================================================================
+   ConfirmDialog.css — OPMAAK VAN HET BEVESTIGINGSVENSTER
+   ===================================================================== */
+
+.confirm-dialog {
+  --dialog-petrol: #276f7a;
+
+  max-width: 25em;
+  padding: 2em;
+  border: none;
+  border-radius: 1.5em;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  margin: auto; /* midden op het scherm */
+
+  font-weight: 300;
+}
+
+/* De vervagende laag achter het venster */
+.confirm-dialog::backdrop {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.confirm-dialog-message {
+  font-size: 20px;
+  line-height: 1.4;
+  /* text-align: center; */
+  margin-bottom: 1.5em;
+}
+
+.confirm-dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+}
+
+.confirm-dialog-actions button {
+  font: inherit;
+  font-size: 18px;
+  padding: 0.6em 1.4em;
+  border-radius: 0.5em;
+  cursor: pointer;
+}
+
+/* Cancel: omlijnd */
+.confirm-dialog-cancel {
+  background: #ffffff;
+  color: var(--dialog-petrol);
+  border: 1px solid var(--dialog-petrol);
+}
+
+/* Join without connection: gevuld petrol */
+.confirm-dialog-confirm {
+  background: var(--dialog-petrol);
+  color: #ffffff;
+  border: 1px solid var(--dialog-petrol);
+}
+
+.confirm-dialog-actions button:hover {
+  filter: brightness(1.1);
+}
+.confirm-dialog-actions button:focus-visible {
+  outline: 2px solid var(--dialog-petrol);
+  outline-offset: 3px;
+}

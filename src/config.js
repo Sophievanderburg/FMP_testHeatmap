@@ -166,8 +166,8 @@ export const TREND = {
 //  GRAFIEK (uiterlijk)
 // =====================================================================
 export const GRAPH = {
-  width: 260, // breedte van de tekening (tekenruimte, niet schermpixels)
-  height: 120, // hoogte van het lijngebied
+  width: 200, // breedte van de tekening (tekenruimte, niet schermpixels)
+  height: 70, // hoogte van het lijngebied
   lineColor: "#ffffff", // kleur van de lijn (wit, over het videobeeld)
   lineWidth: 2, // dikte van de lijn
   axisColor: "#ffffff", // kleur van de assen
@@ -219,4 +219,13 @@ export const CAMERA = {
   mirror: true,
   // Staat de camera aan als je het therapeutscherm opent?
   startOn: true,
+};
+
+// =====================================================================
+//  LOBBY (wachtkamer voor het gesprek)
+// =====================================================================
+export const LOBBY = {
+  meetingTitle: "Meeting Title", // titel boven de datum
+  roundToMinutes: 5, // begintijd = nu, naar boven afgerond op zoveel minuten
+  durationMinutes: 60, // eindtijd = begintijd + zoveel minuten
 };

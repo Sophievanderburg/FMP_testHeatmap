@@ -11,6 +11,8 @@
 //  Props:
 //   values     -> meetwaarden per kanaal, bijv. { 0: 123, 1: 456, ... }
 //   showLayout -> true = stroken en sensoren tonen, false = alleen heatmap
+//   showSensors -> sensorrondjes met nummer tonen als showLayout aan staat?
+//                  (optioneel, standaard true)
 //   className  -> extra CSS-klasse, voor een andere stijl (optioneel)
 // =====================================================================
 import "./Heatmap.css";
@@ -63,6 +65,7 @@ function traceMatShape(ctx) {
 export default function Heatmap({
   values,
   showLayout = false,
+  showSensors = true,
   className = "",
 }) {
   const canvasRef = useRef(null);
@@ -137,7 +140,7 @@ export default function Heatmap({
 
       // Sensoren: donker rondje met het kanaalnummer erin
       const r = HEATMAP.sensorRadiusCm * SCALE;
-      for (const s of SENSOR_POSITIONS) {
+      for (const s of showSensors ? SENSOR_POSITIONS : []) {
         ctx.beginPath();
         ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
         ctx.fillStyle = HEATMAP.sensorColor;
@@ -149,7 +152,7 @@ export default function Heatmap({
         ctx.fillText(String(s.channel), s.x, s.y);
       }
     }
-  }, [values, showLayout]);
+  }, [values, showLayout, showSensors]);
 
   return (
     <canvas

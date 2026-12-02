@@ -14,6 +14,8 @@
 //  Props:
 //   values    -> meetwaarden per kanaal (uit useSerialData)
 //   intensity -> { history, trend, stats } (uit useMovementIntensity)
+//   cameraStartsOn -> staat de camera aan bij het openen? (keuze uit de lobby)
+//   cameraDeviceId -> welke camera (keuze uit de lobby; leeg = standaard)
 //   show      -> wat er over het beeld getoond wordt:
 //                { heatmap: true/false, label: true/false, graph: true/false }
 // =====================================================================
@@ -25,11 +27,17 @@ import IntensityGraph from "./IntensityGraph.js";
 import CameraFeed from "./CameraFeed.js";
 import CameraButton from "./CameraButton.js";
 
-export default function VideoCall({ values, intensity, show }) {
+export default function VideoCall({
+  values,
+  intensity,
+  show,
+  cameraStartsOn = CAMERA.startOn,
+  cameraDeviceId = "",
+}) {
   const { history, trend, stats } = intensity;
 
-  // Staat de camera aan? Begint zoals ingesteld in config.js.
-  const [cameraOn, setCameraOn] = useState(CAMERA.startOn);
+  // Staat de camera aan? Begint zoals gekozen in de lobby.
+  const [cameraOn, setCameraOn] = useState(cameraStartsOn);
 
   // In welk vak komt de camera? (alleen als hij aan staat)
   // Staat hij uit, dan wordt CameraFeed niet getoond. Daardoor wordt de
@@ -43,10 +51,14 @@ export default function VideoCall({ values, intensity, show }) {
   return (
     <div className="videocall">
       <div className="video">
-        {cameraInMain && <CameraFeed mirror={CAMERA.mirror} />}
+        {cameraInMain && (
+          <CameraFeed mirror={CAMERA.mirror} deviceId={cameraDeviceId} />
+        )}
       </div>
       <div className="caller">
-        {cameraInSmall && <CameraFeed mirror={CAMERA.mirror} />}
+        {cameraInSmall && (
+          <CameraFeed mirror={CAMERA.mirror} deviceId={cameraDeviceId} />
+        )}
       </div>
 
       <div className="call-controls">

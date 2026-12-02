@@ -6,6 +6,8 @@
 //  zodat er geen zwarte randen komen.
 //
 //  Props:
+//   deviceId -> welke camera (optioneel; leeg = standaardcamera)
+//   onReady  -> functie die wordt aangeroepen zodra het beeld er is (optioneel)
 //   mirror -> true = gespiegeld, zoals in een spiegel of bij Zoom/Teams
 //             (optioneel, standaard true)
 // =====================================================================
@@ -13,8 +15,8 @@ import "./CameraFeed.css";
 import { useEffect, useRef } from "react";
 import { useCamera } from "../hooks/useCamera.js";
 
-export default function CameraFeed({ mirror = true }) {
-  const { stream, error } = useCamera();
+export default function CameraFeed({ mirror = true, deviceId = "", onReady }) {
+  const { stream, error } = useCamera(deviceId);
   const videoRef = useRef(null);
 
   // Zodra het camerabeeld klaar is: koppel het aan het <video>-element.
@@ -22,8 +24,10 @@ export default function CameraFeed({ mirror = true }) {
   useEffect(() => {
     if (videoRef.current && stream) {
       videoRef.current.srcObject = stream;
+      // Laat weten dat de camera werkt (bijv. om daarna de cameranamen op te halen)
+      if (onReady) onReady();
     }
-  }, [stream]);
+  }, [stream, onReady]);
 
   // Lukt het niet? Laat dan een korte melding zien in het vak.
   if (error) {

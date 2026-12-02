@@ -10,6 +10,7 @@
 //  Props:
 //   serial    -> { values, status, error, connect } uit useSerialData
 //   intensity -> { history, trend, stats } uit useMovementIntensity
+//   callSettings -> keuzes uit de lobby { cameraOn, cameraDeviceId, ... }
 // =====================================================================
 import "./TherapistScreen.css";
 import { useState } from "react";
@@ -28,7 +29,7 @@ const DATA_TOGGLES = [
   { key: "graph", label: "Graph" },
 ];
 
-export default function TherapistScreen({ serial, intensity }) {
+export default function TherapistScreen({ serial, intensity, callSettings }) {
   // Wat staat er aan? Begint zoals ingesteld in config.js,
   // bijv. { heatmap: true, label: true, graph: true }
   const [show, setShow] = useState(DATA_DISPLAY.show);
@@ -54,6 +55,8 @@ export default function TherapistScreen({ serial, intensity }) {
           values={serial.values}
           intensity={intensity}
           show={visible}
+          cameraStartsOn={callSettings.cameraOn}
+          cameraDeviceId={callSettings.cameraDeviceId}
         />
 
         {isConnected ? (

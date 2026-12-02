@@ -14,11 +14,13 @@
 // =====================================================================
 import { useEffect, useState } from "react";
 
-export function useCamera() {
+// deviceId -> welke camera (uit useMediaDevices). Leeg = standaardcamera.
+export function useCamera(deviceId = "") {
   const [stream, setStream] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    setError(null); // vorige foutmelding wissen bij een nieuwe poging
     let activeStream = null; // onthouden, zodat we hem later kunnen stoppen
     let cancelled = false; // wordt true als het component al weg is
 
@@ -31,7 +33,8 @@ export function useCamera() {
       try {
         // Alleen beeld, geen geluid.
         const media = await navigator.mediaDevices.getUserMedia({
-          video: true,
+          // Een gekozen camera? Dan precies die. Anders de standaardcamera.
+          video: deviceId ? { deviceId: { exact: deviceId } } : true,
           audio: false,
         });
 
@@ -58,7 +61,7 @@ export function useCamera() {
         activeStream.getTracks().forEach((track) => track.stop());
       }
     };
-  }, []); // [] = alleen één keer starten
+  }, [deviceId]); // opnieuw starten als je een andere camera kiest
 
   return { stream, error };
 }

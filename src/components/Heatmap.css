@@ -8,3 +8,9 @@
      Volgorde: horizontaal, verticaal, vervaging, kleur */
   filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.5));
 }
+
+/* Groot formaat: als preview in de lobby */
+.heatmap.heatmap--lobby {
+  height: 100%;
+  filter: none;
+}

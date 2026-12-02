@@ -1,0 +1,123 @@
+.lobby {
+  --lobby-petrol: #276f7a;
+  --lobby-preview-height: 40vh; /* hoogte van de camerapreview én de mat */
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2em;
+  padding-top: 3em;
+}
+
+/* --- Titel en tijd --- */
+.lobby-meeting {
+  text-align: center;
+}
+.lobby-meeting-title {
+  font-size: 24px;
+  font-weight: 500;
+}
+.lobby-meeting-time {
+  font-size: 18px;
+  margin-top: 0.2em;
+}
+
+/* --- De witte kaart ---
+   Een raster van 2 kolommen en 3 rijen:
+     [ camerapreview ] [ mat        ]
+     [ camera/micro  ] [ verbinden  ]
+     [        Join now (midden)     ]               */
+.lobby-card {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 2em;
+  row-gap: 1.5em;
+  align-items: start;
+
+  background: #ffffff;
+  border-radius: 3em;
+  padding: 2.5em;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* Camerapreview: 3:2, zelfde hoogte als de mat */
+.lobby-preview {
+  height: var(--lobby-preview-height);
+  aspect-ratio: 3 / 2;
+  background: #c4d3d6;
+  border-radius: 1.5em;
+  overflow: hidden; /* camerabeeld binnen de ronde hoeken */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lobby-preview-off {
+  font-size: 20px;
+  color: #276f7a;
+}
+
+/* De mat: zelfde hoogte als de preview */
+.lobby-mat {
+  height: var(--lobby-preview-height);
+  display: flex;
+  justify-content: center;
+}
+
+/* --- Camera en microfoon --- */
+.lobby-devices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+}
+.lobby-device-row {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.lobby-device-icon {
+  color: var(--lobby-petrol);
+  flex-shrink: 0;
+}
+
+/* --- Verbinden met de mat --- */
+.lobby-connection {
+  display: flex;
+  flex-direction: column;
+  /* align-items: stretch; */
+  gap: 0.2em;
+  text-align: center;
+}
+.lobby-connection-status {
+  font-size: 16px;
+}
+
+/* --- Knoppen (Connect the mat, Join now) --- */
+.lobby-button {
+  font: inherit;
+  font-size: 18px;
+  color: #ffffff;
+  background: var(--lobby-petrol);
+  border: none;
+  border-radius: 0.4em;
+  padding: 0.5em 1em;
+  cursor: pointer;
+}
+.lobby-button:hover {
+  filter: brightness(1.1);
+}
+.lobby-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  filter: none;
+}
+.lobby-button:focus-visible {
+  outline: 2px solid var(--lobby-petrol);
+  outline-offset: 3px;
+}
+
+/* Join now: over beide kolommen, in het midden */
+.lobby-join {
+  grid-column: 1 / 3;
+  justify-self: center;
+  padding: 0.6em 1.5em;
+}
