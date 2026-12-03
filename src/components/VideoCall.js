@@ -28,6 +28,7 @@ import Heatmap from "./Heatmap.js";
 import IntensityGraph from "./IntensityGraph.js";
 import CameraFeed from "./CameraFeed.js";
 import CameraButton from "./CameraButton.js";
+import { IconVideoOff } from "@tabler/icons-react";
 
 // Lege waarden voor als er (nog) geen sensordata is, bijv. op het cliëntscherm.
 const NO_INTENSITY = {
@@ -56,6 +57,10 @@ export default function VideoCall({
   const cameraInMain = cameraOn && cameraPosition === "video";
   const cameraInSmall = cameraOn && cameraPosition === "caller";
 
+  // Camera uit? Dan een icoon in het vak waar het camerabeeld normaal staat.
+  const cameraOffInMain = !cameraOn && cameraPosition === "video";
+  const cameraOffInSmall = !cameraOn && cameraPosition === "caller";
+
   // Staat er iets aan? Zo niet, dan ook geen schaduw linksonder.
   const showAnyData = show.heatmap || show.label || show.graph;
 
@@ -65,10 +70,20 @@ export default function VideoCall({
         {cameraInMain && (
           <CameraFeed mirror={CAMERA.mirror} deviceId={cameraDeviceId} />
         )}
+        {cameraOffInMain && (
+          <div className="camera-off">
+            <IconVideoOff size={56} stroke={1.25} aria-label="Camera is off" />
+          </div>
+        )}
       </div>
       <div className="caller">
         {cameraInSmall && (
           <CameraFeed mirror={CAMERA.mirror} deviceId={cameraDeviceId} />
+        )}
+        {cameraOffInSmall && (
+          <div className="camera-off">
+            <IconVideoOff size={40} stroke={1.5} aria-label="Camera is off" />
+          </div>
         )}
       </div>
 

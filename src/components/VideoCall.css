@@ -1,7 +1,7 @@
 .video {
   width: 100%;
   height: 100%;
-  background-color: #144656;
+  background-color: #276f7a;
   border-radius: 2em;
 }
 
@@ -53,4 +53,23 @@
   display: flex;
   flex-direction: column; /* knoppen onder elkaar, zoals in het ontwerp */
   gap: 0.6em;
+}
+
+/* --- Icoon als de camera uit staat --- */
+.camera-off {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center; /* verticaal in het midden */
+  justify-content: center; /* horizontaal in het midden */
+}
+
+/* Groot vak (donkere achtergrond): licht icoon */
+.video .camera-off {
+  color: #144656;
+}
+
+/* Klein vak (lichte achtergrond): petrol icoon */
+.caller .camera-off {
+  color: #144656;
 }
