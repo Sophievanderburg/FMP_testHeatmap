@@ -66,10 +66,19 @@
 
 /* Groot vak (donkere achtergrond): licht icoon */
 .video .camera-off {
-  color: #144656;
+  color: #c7dce3;
 }
 
 /* Klein vak (lichte achtergrond): petrol icoon */
 .caller .camera-off {
-  color: #144656;
+  color: #276f7a;
+}
+
+/* --- Foto van de therapeut (vult het vak, zoals een camerabeeld) --- */
+.video-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* vak helemaal vullen, overschot afsnijden */
+  border-radius: inherit; /* zelfde ronde hoeken als het vak */
 }

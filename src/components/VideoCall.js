@@ -38,6 +38,18 @@ const NO_INTENSITY = {
 };
 const NO_DATA = { heatmap: false, label: false, graph: false };
 
+// De foto van de therapeut uit public/images/.
+// process.env.PUBLIC_URL = de basis van de site (lokaal meestal leeg).
+function TherapistImage() {
+  return (
+    <img
+      className="video-image"
+      src={`${process.env.PUBLIC_URL}/images/therapist.jpg`}
+      alt="Therapist"
+    />
+  );
+}
+
 export default function VideoCall({
   values = {},
   intensity = NO_INTENSITY,
@@ -57,6 +69,11 @@ export default function VideoCall({
   const cameraInMain = cameraOn && cameraPosition === "video";
   const cameraInSmall = cameraOn && cameraPosition === "caller";
 
+  // Het ANDERE vak (waar je eigen camera niet staat) is voor de therapeut.
+  // Daar tonen we een foto, als stand-in voor het beeld van de therapeut.
+  const therapistInMain = cameraPosition !== "video";
+  const therapistInSmall = cameraPosition !== "caller";
+
   // Camera uit? Dan een icoon in het vak waar het camerabeeld normaal staat.
   const cameraOffInMain = !cameraOn && cameraPosition === "video";
   const cameraOffInSmall = !cameraOn && cameraPosition === "caller";
@@ -75,6 +92,7 @@ export default function VideoCall({
             <IconVideoOff size={56} stroke={1.25} aria-label="Camera is off" />
           </div>
         )}
+        {therapistInMain && <TherapistImage />}
       </div>
       <div className="caller">
         {cameraInSmall && (
@@ -82,9 +100,10 @@ export default function VideoCall({
         )}
         {cameraOffInSmall && (
           <div className="camera-off">
-            <IconVideoOff size={40} stroke={1.5} aria-label="Camera is off" />
+            <IconVideoOff size={32} stroke={1.5} aria-label="Camera is off" />
           </div>
         )}
+        {therapistInSmall && <TherapistImage />}
       </div>
 
       <div className="call-controls">
