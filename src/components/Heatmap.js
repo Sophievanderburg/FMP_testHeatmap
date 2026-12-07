@@ -26,10 +26,14 @@ import { buildMatLayout, sensorPosition } from "../utils/matLayout.js";
 const SCALE = HEATMAP.pxPerCm;
 const LAYOUT = buildMatLayout(MAT, SCALE);
 // Elke sensor met zijn pixelpositie erbij.
-const SENSOR_POSITIONS = SENSORS.map((s) => ({
-  ...s,
-  ...sensorPosition(s, LAYOUT, SCALE),
-}));
+const SENSOR_POSITIONS = SENSORS.map((s) => {
+  const pos = sensorPosition(s, LAYOUT, SCALE);
+  return {
+    ...s,
+    x: HEATMAP.mirror ? LAYOUT.width - pos.x : pos.x,
+    y: pos.y,
+  };
+});
 
 // Geschatte druk op één punt, volgens de gekozen methode in config.js.
 function estimate(x, y, points) {

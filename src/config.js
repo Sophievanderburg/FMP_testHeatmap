@@ -75,6 +75,7 @@ export const HEATMAP = {
   // Rug en zitting apart berekenen? (true = een sensor in de zitting
   // beïnvloedt de rug niet, en andersom)
   separatePanels: true,
+  mirror: true,
   colorMode: "levels", // "levels" (4 kleuren) of "smooth" (vloeiend)
   maxValue: 4095, // hoogste ADC-waarde (alleen voor "smooth")
   emptyColor: "#dddddd", // kleur van de mat zolang er nog geen data is
