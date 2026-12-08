@@ -45,16 +45,15 @@ export function useMovementIntensity(values) {
 
   // --- Stap 2: elke seconde een punt toevoegen ---
   useEffect(() => {
-    const maxPoints = Math.round(
-      INTENSITY.windowSeconds / INTENSITY.bucketSeconds,
-    );
+    const windowMs = INTENSITY.windowSeconds * 1000;
 
     const timer = setInterval(() => {
       if (prevValuesRef.current === null) return; // nog niet verbonden
       const point = { time: Date.now(), value: bucketRef.current };
       bucketRef.current = 0; // emmertje leeg voor de volgende seconde
-      // Punt toevoegen en alleen de laatste 'maxPoints' bewaren.
-      setHistory((prev) => [...prev, point].slice(-maxPoints));
+      setHistory((prev) =>
+        [...prev, point].filter((p) => point.time - p.time <= windowMs),
+      );
     }, INTENSITY.bucketSeconds * 1000);
 
     // Opruimen als het component verdwijnt (anders blijft de timer lopen).

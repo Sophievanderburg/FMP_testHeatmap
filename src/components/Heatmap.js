@@ -18,7 +18,12 @@
 import "./Heatmap.css";
 import { useEffect, useRef } from "react";
 import { SENSORS, HEATMAP, MAT } from "../config.js";
-import { idwValue, falloffValue } from "../utils/interpolate.js";
+import {
+  idwValue,
+  falloffValue,
+  fadeValue,
+  kernelValue,
+} from "../utils/interpolate.js";
 import { levelFor, smoothColor } from "../utils/levels.js";
 import { buildMatLayout, sensorPosition } from "../utils/matLayout.js";
 
@@ -26,6 +31,10 @@ import { buildMatLayout, sensorPosition } from "../utils/matLayout.js";
 const SCALE = HEATMAP.pxPerCm;
 const LAYOUT = buildMatLayout(MAT, SCALE);
 // Elke sensor met zijn pixelpositie erbij.
+// Staat HEATMAP.mirror aan, dan wordt de x-positie gespiegeld:
+// een sensor op x px van links komt op x px van RECHTS te staan.
+// We spiegelen alleen de posities (niet het hele plaatje), zodat de
+// nummers in de sensorrondjes gewoon leesbaar blijven.
 const SENSOR_POSITIONS = SENSORS.map((s) => {
   const pos = sensorPosition(s, LAYOUT, SCALE);
   return {
@@ -36,7 +45,30 @@ const SENSOR_POSITIONS = SENSORS.map((s) => {
 });
 
 // Geschatte druk op één punt, volgens de gekozen methode in config.js.
-function estimate(x, y, points) {
+// panelName -> "Rug" of "Zitting": per paneel kan de vorm van de vlekken
+//              anders zijn (zie HEATMAP.kernelSpreadCm in config.js).
+function estimate(x, y, points, panelName) {
+  if (HEATMAP.interpolation === "kernel") {
+    const spread = HEATMAP.kernelSpreadCm[panelName];
+    return kernelValue(
+      x,
+      y,
+      points,
+      spread.x * SCALE,
+      spread.y * SCALE,
+      HEATMAP.kernelHalfDistanceCm * SCALE,
+    );
+  }
+  if (HEATMAP.interpolation === "fade") {
+    return fadeValue(
+      x,
+      y,
+      points,
+      HEATMAP.power,
+      HEATMAP.fadeStartCm * SCALE,
+      HEATMAP.fadeEndCm * SCALE,
+    );
+  }
   if (HEATMAP.interpolation === "falloff") {
     return falloffValue(
       x,
@@ -118,7 +150,12 @@ export default function Heatmap({
         for (let y = top; y < bottom; y += cellSize) {
           const h = Math.min(cellSize, bottom - y); // laatste rij niet over de rand
           for (let x = 0; x < width; x += cellSize) {
-            const value = estimate(x + cellSize / 2, y + h / 2, panelPoints);
+            const value = estimate(
+              x + cellSize / 2,
+              y + h / 2,
+              panelPoints,
+              panel.name,
+            );
             ctx.fillStyle = colorFor(value);
             ctx.fillRect(x, y, cellSize, h);
           }

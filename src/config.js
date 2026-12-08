@@ -65,16 +65,50 @@ export const HEATMAP = {
   cellSize: 8, // grootte van één tegeltje in pixels (kleiner = gladder, maar trager)
   power: 2, // hoe sterk een dichtbije sensor meetelt
 
-  // Hoe de druk tussen de sensoren geschat wordt:
-  //  "falloff" -> druk zakt naar 0 als je verder van een sensor af komt (realistisch)
+  // Hoe de druk tussen de sensoren geschat wordt (uitleg: interpolate.js):
+  //  "kernel"  -> elke sensor is een zachte vlek; vlekken die dicht bij
+  //               elkaar liggen lopen in elkaar over (aanrader)
+  //  "fade"    -> tussen sensoren gewone overgang, pas BUITEN de sensoren
+  //               zakt de druk naar 0 (geeft soms rare vormen)
+  //  "falloff" -> druk zakt naar 0 als je verder van een sensor af komt,
+  //               ook tussen twee ingedrukte sensoren
   //  "idw"     -> gemiddelde van alle sensoren, ook ver weg (oude manier)
-  interpolation: "falloff",
+  interpolation: "kernel",
+  // Alleen voor "kernel":
+  //  kernelSpreadCm       -> hoe breed één vlek is, per paneel en per
+  //                          richting (x = links-rechts, y = boven-onder).
+  //                          Groter = vloeiender, kleiner = scherper.
+  //                          Verschillende x en y = ovale vlekken, passend
+  //                          bij hoe iemand zit:
+  //                           Zitting: bovenbenen lopen van achter naar
+  //                             voren (boven-onder in beeld) -> y groter.
+  //                             Smal in x, zodat linker- en rechterbeen
+  //                             apart blijven.
+  //                           Rug: rug en schouderbladen drukken breed
+  //                             tegen de leuning -> x groter.
+  //                          Zelfde getal voor x en y = ronde vlekken.
+  //  kernelHalfDistanceCm -> op hoeveel cm van één losse sensor de druk de
+  //                          helft is. Groter = vlekken lopen verder uit.
+  kernelSpreadCm: {
+    Rug: { x: 6, y: 4 },
+    Zitting: { x: 4, y: 7 },
+  },
+  kernelHalfDistanceCm: 11,
+  // Alleen voor "fade": tot hoeveel cm van de dichtstbijzijnde sensor geen
+  // verzwakking, en op hoeveel cm de druk helemaal 0 is.
+  // 9 cm = net iets meer dan de halve afstand tussen de verst uit elkaar
+  // liggende buren (C0 en C1, 17 cm), zodat het midden daartussen niet wegzakt.
+  fadeStartCm: 9,
+  fadeEndCm: 15,
   // Alleen voor "falloff": op hoeveel cm van een sensor is de druk gehalveerd?
   // Groter = vlekken lopen verder uit. Kleiner = kleinere, scherpere vlekken.
   halfDistanceCm: 5,
   // Rug en zitting apart berekenen? (true = een sensor in de zitting
   // beïnvloedt de rug niet, en andersom)
   separatePanels: true,
+  // Heatmap horizontaal spiegelen? (true = links en rechts omgedraaid)
+  // Nodig omdat de cliënt tegenover de laptop zit: wat voor de cliënt
+  // "links" is, zit voor de therapeut aan de rechterkant van het beeld.
   mirror: true,
   colorMode: "levels", // "levels" (4 kleuren) of "smooth" (vloeiend)
   maxValue: 4095, // hoogste ADC-waarde (alleen voor "smooth")

@@ -12,6 +12,7 @@
 // =====================================================================
 import "./IntensityGraph.css";
 import { INTENSITY, TREND, GRAPH } from "../config.js";
+import { useId } from "react";
 import { movingAverage, smoothPath } from "../utils/smooth.js";
 
 export default function IntensityGraph({
@@ -21,6 +22,10 @@ export default function IntensityGraph({
   showLabel = true,
   showGraph = true,
 }) {
+  // Unieke naam voor het knipvlak (clipPath) van deze grafiek, zodat twee
+  // grafieken op één pagina elkaars knipvlak niet gebruiken.
+  // (Tekens als ":" of "«" halen we eruit; die werken niet goed in url(#...).)
+  const clipId = "graph-clip-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
   // Afmetingen van de tekening (tekenruimte, zie GRAPH in config.js).
   const { width, height } = GRAPH;
   const tickSpace = 24; // ruimte onder de grafiek voor de tijdlabels
@@ -137,9 +142,18 @@ export default function IntensityGraph({
             strokeWidth="2"
           />
 
+          {/* Knipvlak: alles van de lijn BUITEN de grafiek wordt niet
+              getekend (bijv. een bocht die net over de rand schiet). */}
+          <defs>
+            <clipPath id={clipId}>
+              <rect x="0" y="0" width={width} height={height} />
+            </clipPath>
+          </defs>
+
           {/* De lijn van de intensiteit */}
           {history.length > 1 && (
             <path
+              clipPath={`url(#${clipId})`}
               className="intensity-line"
               d={path}
               fill="none"
