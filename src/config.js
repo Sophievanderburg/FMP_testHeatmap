@@ -106,6 +106,17 @@ export const HEATMAP = {
   // Rug en zitting apart berekenen? (true = een sensor in de zitting
   // beïnvloedt de rug niet, en andersom)
   separatePanels: true,
+  // Gevoeligheid per paneel (alleen voor de heatmap): de meetwaarde wordt
+  // hiermee vermenigvuldigd voordat de kleur bepaald wordt.
+  // Tegen de rugleuning druk je veel minder hard dan op de zitting, dus
+  // zonder dit blijft de rug bijna altijd blauw.
+  //  1   = gewoon (zoals gemeten)
+  //  2   = 2× zo gevoelig: een rugsensor die 150 meet, kleurt als 300
+  // De grafiek en het label gebruiken nog steeds de echte meetwaarden.
+  panelGain: {
+    Rug: 5.5,
+    Zitting: 1,
+  },
   // Heatmap horizontaal spiegelen? (true = links en rechts omgedraaid)
   // Nodig omdat de cliënt tegenover de laptop zit: wat voor de cliënt
   // "links" is, zit voor de therapeut aan de rechterkant van het beeld.

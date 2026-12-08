@@ -122,7 +122,9 @@ export default function Heatmap({
       x: s.x,
       y: s.y,
       panel: s.panel,
-      value: values[s.channel],
+      // Meetwaarde × gevoeligheid van het paneel (zie HEATMAP.panelGain).
+      // Staat een paneel er niet in, dan telt de waarde gewoon 1×.
+      value: values[s.channel] * (HEATMAP.panelGain[s.panel] ?? 1),
     }));
 
     // --- 1 + 2. Heatmap, geknipt in de vorm van de mat ---
