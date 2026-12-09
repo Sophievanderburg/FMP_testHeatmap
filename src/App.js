@@ -15,6 +15,7 @@
 //
 //  Opbouw:
 //    useSerialData        -> haalt data binnen                (hooks/)
+//    useLowPassFilter     -> filtert ruis uit de meetwaarden  (hooks/)
 //    useMovementIntensity -> berekent intensiteit + label     (hooks/)
 //    ScreenSwitcher       -> dropdown rechtsboven             (components/)
 //    LobbyScreen          -> wachtkamer                       (screens/)
@@ -25,6 +26,7 @@ import { useState } from "react";
 import { CAMERA } from "./config.js";
 import { useSerialData } from "./hooks/useSerialData.js";
 import { useMovementIntensity } from "./hooks/useMovementIntensity.js";
+import { useLowPassFilter } from "./hooks/useLowPassFilter.js";
 import ScreenSwitcher from "./components/ScreenSwitcher.js";
 import LobbyScreen from "./screens/LobbyScreen.js";
 import TherapistScreen from "./screens/TherapistScreen.js";
@@ -51,7 +53,12 @@ export default function App() {
 
   // De data. Straks wissel je useSerialData() om naar useWebSocketData()
   // om via wifi te werken.
-  const serial = useSerialData();
+  const rawSerial = useSerialData();
+
+  // Low-pass filter op de ruwe meetwaarden (zie FILTER in config.js).
+  // 'serial' is hetzelfde als 'rawSerial', maar met gefilterde values.
+  const filteredValues = useLowPassFilter(rawSerial.values);
+  const serial = { ...rawSerial, values: filteredValues };
   const intensity = useMovementIntensity(serial.values);
 
   // "Join now" in de lobby: keuzes onthouden en naar het cliëntscherm.

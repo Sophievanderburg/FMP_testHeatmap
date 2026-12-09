@@ -142,6 +142,20 @@ export const CONNECTION = {
 };
 
 // =====================================================================
+//  FILTER (ruwe sensorwaarden rustiger maken, vóór alle berekeningen)
+// =====================================================================
+// Low-pass filter (EMA): dempt snelle ruis, laat echte beweging door.
+// Geldt voor ALLES: heatmap, grafiek en label. Uitleg: utils/lowPass.js.
+//  1    = filter uit (ruwe waarden)
+//  0.5  = standaard: ruis flink minder, ~0,1 s vertraging
+//  0.2  = heel rustig, maar heatmap loopt merkbaar achter
+// Tip: met dit filter is er minder ruis, dus INTENSITY.noiseThreshold kan
+// waarschijnlijk omlaag (bijv. naar 30). Test dit met stilzitten.
+export const FILTER = {
+  lowPassAlpha: 0.5,
+};
+
+// =====================================================================
 //  BEWEGINGSINTENSITEIT
 // =====================================================================
 //  Hoe het werkt: bij elke meting kijken we hoeveel ELKE sensor veranderd
@@ -156,7 +170,7 @@ export const INTENSITY = {
   bucketSeconds: 1,
 
   // Veranderingen kleiner dan dit (per sensor, per meting) tellen niet mee.
-  noiseThreshold: 30,
+  noiseThreshold: 10,
 };
 
 // =====================================================================
