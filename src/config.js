@@ -54,7 +54,7 @@ export const SENSORS = [
 
 export const LEVELS = [
   { max: 30, color: "#144656", label: "Geen druk" }, // blauw
-  { max: 150, color: "#519CA8", label: "Weinig druk" }, // groen
+  { max: 125, color: "#519CA8", label: "Weinig druk" }, // groen
   { max: 300, color: "#F1896F", label: "Meer druk" }, // geel
   { max: Infinity, color: "#F04D23", label: "Veel druk" }, // rood
 ];
@@ -91,7 +91,7 @@ export const HEATMAP = {
   //                          helft is. Groter = vlekken lopen verder uit.
   kernelSpreadCm: {
     Rug: { x: 6, y: 4 },
-    Zitting: { x: 4, y: 7 },
+    Zitting: { x: 4, y: 6 },
   },
   kernelHalfDistanceCm: 11,
   // Alleen voor "fade": tot hoeveel cm van de dichtstbijzijnde sensor geen
@@ -156,9 +156,7 @@ export const INTENSITY = {
   bucketSeconds: 1,
 
   // Veranderingen kleiner dan dit (per sensor, per meting) tellen niet mee.
-  // Dit filtert de ruis van de ADC weg, zodat stilzitten ook echt ~0 geeft.
-  // Ziet de grafiek bij stilzitten nog "kriebelig" uit? Verhoog dit getal.
-  noiseThreshold: 50,
+  noiseThreshold: 30,
 };
 
 // =====================================================================
@@ -242,7 +240,7 @@ export const GRAPH = {
   // 0 = precies zoals Arduino (altijd helemaal ingezoomd).
   minRange: 200,
   // Over hoeveel seconden (vanaf nu terug) de schaal bepaald wordt.
-  autoScaleSeconds: 20,
+  autoScaleSeconds: 10,
 };
 
 // =====================================================================
